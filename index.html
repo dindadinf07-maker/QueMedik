@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueMedik — Layanan Reservasi & Antrean Klinik</title>
+
+  <!-- Google Fonts: Poppins (Heading) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN untuk tata letak responsif & utilitas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome untuk ikon layanan medis & UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Konfigurasi Tailwind sesuai Rancangan Palet Warna -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clinic: {
+              bg: '#fffaf2',       
+              cream: '#ffe5c4',    
+              peach: '#f7cfa0',   
+              mint: '#a2d6c4',  
+              teal: '#4f8f8a',    
+              tealDark: '#3b716d', 
+              ink: '#243b39',    
+              muted: '#5c7270'    
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- File CSS Eksternal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="antialiased selection:bg-clinic-mint selection:text-clinic-ink">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-clinic-bg/95 backdrop-blur-md border-b border-clinic-peach/50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        
+        <!-- Logo Klinik -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-clinic-teal text-white flex items-center justify-center shadow-md group-hover:bg-clinic-tealDark transition">
+            <i class="fa-solid fa-heart-pulse text-xl"></i>
+          </div>
+          <div>
+            <span class="font-heading font-bold text-lg sm:text-xl text-clinic-ink block leading-tight">
+              Que<span class="text-clinic-teal">Medik</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Utama Desktop -->
+        <nav class="hidden xl:flex items-center gap-1 order-2 lg:order-3 text-sm font-medium">
+          <a href="#beranda" class="px-3 py-2 rounded-xl bg-clinic-cream/80 text-clinic-teal font-semibold transition">Beranda</a>
+          <a href="#informasi" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Informasi Terbaru</a>
+          <a href="#layanan" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Layanan Poli</a>
+          <a href="#pendaftaran" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Daftar</a>
+          <a href="tiket.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Antrean</a>
+          <a href="riwayat.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition flex items-center gap-1.5">
+            Riwayat Daftar
+            <span id="navHistoryBadge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-clinic-teal text-white rounded-full">0</span>
+          </a>
+          <a href="#dokter" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Profil Dokter</a>
+          <a href="#kontak" class="px-3 py-2 rounded-xl bg-clinic-mint/40 text-clinic-ink hover:bg-clinic-mint/70 transition">Kontak</a>
+        </nav>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka Menu Navigasi"
+          class="xl:hidden order-2 p-2.5 rounded-xl bg-clinic-cream/80 text-clinic-ink hover:bg-clinic-peach/70 transition"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobileMenuDrawer" class="hidden xl:hidden pb-4 pt-2 border-t border-clinic-peach/40 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
+        <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-clinic-cream text-clinic-teal font-semibold text-center">Beranda</a>
+        <a href="#informasi" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Informasi Terbaru</a>
+        <a href="#layanan" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Layanan Poli</a>
+        <a href="#pendaftaran" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Reservasi Pemeriksaan</a>
+        <a href="tiket.html" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Antrean</a>
+        <a href="riwayat.html" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Riwayat Daftar</a>
+        <a href="#dokter" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Profil Dokter</a>
+        <a href="#kontak" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-clinic-mint/50 hover:bg-clinic-mint text-center font-semibold">Kontak & IGD</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="space-y-12 pb-8">
+    <!-- HERO Section -->
+    <section id="beranda" class="scroll-mt-24">
+      <div class="relative w-full h-[320px] sm:h-[250px] lg:h-[250px] overflow-hidden bg-clinic-ink">
+        <img src="Media/ruang tunggu.jpg" alt="Ruang Tunggu Klinik QueMedik" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-black/45"></div>
+        <div class="absolute inset-0 max-w-4xl mx-auto px-4 flex flex-col items-center justify-end text-center pb-8 sm:pb-12">
+          <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight drop-shadow">
+            Selamat Datang di Website QueMedik
+          </h1>
+          <p class="text-sm sm:text-base text-white/95 mt-2 max-w-2xl drop-shadow">
+            Cek informasi kesehatan, jadwal dokter, kegiatan klinik, dan ambil nomor antrean pemeriksaan dari rumah!
+          </p>
+        </div>
+      </div>
+
+      <!-- Section Informasi klinik -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <!-- Split Layout -->
+        <div id="informasi" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch scroll-mt-28">
+
+          <!-- Kiri -->
+          <div class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-clinic-mint/60 overflow-hidden flex flex-col justify-between relative">
+            <div class="px-5 pt-5 pb-3 mx-6 flex items-center justify-between border-b border-clinic-cream">
+              <div class="flex items-center gap-3">
+                <h2 class="font-heading font-bold text-base sm:text-lg text-clinic-ink">
+                  Informasi & Kegiatan Klinik
+                </h2>
+              </div>
+              <!-- Button slide -->
+              <div class="flex items-center gap-1.5">
+                <button id="prevSlideBtn" type="button" aria-label="Slide Sebelumnya" class="w-9 h-9 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink flex items-center justify-center border border-clinic-peach/60 transition">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button id="nextSlideBtn" type="button" aria-label="Slide Berikutnya" class="w-9 h-9 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink flex items-center justify-center border border-clinic-peach/60 transition">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-hidden relative flex-1" id="infoSliderViewport">
+              <div class="slider-track h-full" id="infoSliderTrack">
+                <!-- Slide 1 -->
+                <article class="slide-item p-5 sm:p-7 bg-white flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full bg-clinic-teal text-white text-xs font-semibold">
+                        <i class="fa-solid fa-stethoscope mr-1"></i> Dokter Bertugas Saat Ini
+                      </span>
+                      <span class="px-3 py-1 rounded-full bg-clinic-cream text-clinic-ink text-xs font-medium">
+                        Update Hari Ini
+                      </span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-clinic-ink mb-2">
+                      Jadwal Praktik Poli Umum, Gigi & Spesialis Anak
+                    </h3>
+                    <p class="text-sm sm:text-base text-clinic-muted leading-relaxed mb-4">
+                      Hari ini layanan rawat jalan dibuka mulai pukul <strong>07.30 – 21.00 WIB</strong>. Dokter yang sedang bertugas saat ini: <strong>dr. Soobin Pratama (Poli Anak)</strong>, <strong>drg. Yeonjun Bumihara (Poli Gigi)</strong>, dan <strong>dr. Taehyun Saputra (Poli Umum)</strong>.
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                    <div class="p-3 rounded-2xl bg-clinic-cream border border-clinic-peach text-center flex flex-col items-center justify-center">
+                      <p class="text-xs text-black font-semibold">Poli Umum & BPJS</p>
+                      <p class="font-heading font-bold text-sm text-clinic-ink">07.30 - 21.00 WIB</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-clinic-cream border border-clinic-peach text-center flex flex-col items-center justify-center">
+                      <p class="text-xs text-black font-semibold">Poli Gigi & Anak</p>
+                      <p class="font-heading font-bold text-sm text-clinic-ink">08.00 - 16.00 WIB</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-clinic-cream border border-clinic-peach text-center flex flex-col items-center justify-center">
+                      <p class="text-xs text-black font-semibold">IGD & Persalinan</p>
+                      <p class="font-heading font-bold text-sm text-clinic-ink">24 Jam Nonstop</p>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Slide 2 -->
+                <article class="slide-item p-5 sm:p-7 bg-white flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full bg-clinic-mint text-clinic-ink text-xs font-semibold">
+                        <i class="fa-solid fa-calendar-xmark mr-1"></i> Pemberitahuan Cuti Dokter
+                      </span>
+                      <span class="px-3 py-1 rounded-full bg-clinic-cream text-clinic-ink text-xs font-medium">
+                        Informasi Penting
+                      </span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-clinic-ink mb-2">
+                      Penyesuaian Jadwal Poli Gigi Dalam Minggu Ini
+                    </h3>
+                    <p class="text-sm sm:text-base text-clinic-muted leading-relaxed mb-4">
+                      Diberitahukan kepada seluruh pasien bahwa <strong>drg. Huening Kai</strong> sedang menjalani cuti seminar medis pada hari <strong>Kamis – Jumat</strong>. Pelayanan konsultasi gigi dialihkan sementara ke <strong>drg. Yeonjun Bumihara</strong> pada sesi pagi (08.00 – 13.00 WIB).
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 bg-clinic-cream p-3.5 rounded-2xl border border-clinic-peach">
+                    <span class="text-xs sm:text-sm text-clinic-ink font-medium">
+                      <i class="fa-solid fa-circle-info text-clinic-teal mr-1.5"></i> Cek detail jadwal seluruh dokter sebelum mendaftar.
+                    </span>
+                    <a href="#dokter" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-clinic-teal text-white hover:bg-clinic-tealDark transition">
+                      Lihat Profil Dokter
+                    </a>
+                  </div>
+                </article>
+
+                <!-- Slide 3 -->
+                <article class="slide-item p-5 sm:p-7 bg-white flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full bg-clinic-mint text-clinic-ink text-xs font-semibold">
+                        <i class="fa-solid fa-hand-holding-medical mr-1"></i> Kegiatan Sosial & Edukasi
+                      </span>
+                      <span class="px-3 py-1 rounded-full bg-clinic-cream text-clinic-ink text-xs font-medium">
+                        Gratis untuk Warga
+                      </span>
+                    </div>
+                    <h3 class="font-heading text-xl sm:text-2xl font-bold text-clinic-ink mb-2">
+                      Cek Tekanan Darah & Gula Darah Gratis Setiap Sabtu Pagi
+                    </h3>
+                    <p class="text-sm sm:text-base text-clinic-muted leading-relaxed mb-4">
+                      Klinik mengadakan kegiatan senam sehat bersama dan pemeriksaan tekanan darah serta gula darah sewaktu gratis bagi pasien prolanis dan masyarakat sekitar setiap hari <strong>Sabtu pukul 07.00 – 09.30 WIB</strong> di halaman depan klinik.
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 bg-clinic-cream p-3.5 rounded-2xl border border-clinic-peach">
+                    <span class="text-xs sm:text-sm text-clinic-ink font-medium">
+                      <i class="fa-solid fa-location-dot text-clinic-teal mr-1.5"></i> Reservasi jadwal pemeriksaan
+                    </span>
+                    <button type="button" onclick="selectPatientTypeAndScroll('Baru')" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-clinic-teal text-white hover:bg-clinic-tealDark transition">
+                      Daftar Konsultasi
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Indikator Dots Slider -->
+            <div class="px-5 py-3">
+              <div class="flex items-center gap-2" id="sliderDots">
+                <button type="button" aria-label="Slide 1" data-slide="0"></button>
+                <button type="button" aria-label="Slide 2" data-slide="1"></button>
+                <button type="button" aria-label="Slide 3" data-slide="2"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian kanan -->
+          <aside class="lg:col-span-4 bg-white rounded-3xl p-6 border border-clinic-peach shadow-sm flex flex-col justify-between">
+            <div>
+              <h2 class="font-heading text-xl font-bold text-clinic-ink">
+                Reservasi Online
+              </h2>
+              <div class="pb-4 mb-5 border-b border-clinic-peach"></div>
+
+              <!-- Tombol Pasien Lama -->
+              <div class="space-y-3">
+                <button type="button" onclick="selectPatientTypeAndScroll('Lama')" class="w-full group text-left p-4 rounded-2xl bg-clinic-teal hover:bg-clinic-tealDark text-white shadow-md hover:shadow-lg transition flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-lg">
+                      <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <div>
+                      <span class="font-heading font-bold text-base block">Pasien Lama</span>
+                      <span class="text-xs text-white/85">Sudah pernah berobat / berkunjung</span>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <!-- Tombol Pasien Baru -->
+                <button type="button" onclick="selectPatientTypeAndScroll('Baru')" class="w-full group text-left p-4 rounded-2xl bg-white hover:bg-clinic-bg text-clinic-ink border-2 border-clinic-teal/30 hover:border-clinic-teal shadow-sm hover:shadow-md transition flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg">
+                      <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <div>
+                      <span class="font-heading font-bold text-base block">Pasien Baru</span>
+                      <span class="text-xs text-clinic-muted">Pertama kali berkunjung ke klinik</span>
+                    </div>
+                  </div>
+                  <i class="fa-solid fa-arrow-right text-clinic-teal group-hover:translate-x-1 transition-transform"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Info BPJS -->
+            <div class="mt-6 pt-4 border-t border-clinic-peach flex items-start gap-2.5 text-xs text-clinic-ink">
+              <i class="fa-solid fa-shield-heart text-clinic-teal text-base mt-0.5"></i>
+              <p>
+                Melayani pasien <strong>Umum & BPJS Kesehatan</strong>. Anggota keluarga atau pendamping dapat mendaftarkan pasien secara langsung.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Section poli -->
+      <section id="layanan" aria-label="Layanan Poli Klinik" class="scroll-mt-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-clinic-mint/40 text-clinic-ink text-xs font-semibold">
+              <i class="fa-solid fa-hospital mr-1 text-clinic-teal"></i> Unit Pelayanan Medis
+            </span>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold text-clinic-ink mt-2">
+              Layanan Poli Klinik
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Poli Umum -->
+          <div class="poli-card">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-stethoscope"></i>
+              </div>
+              <h3 class="font-heading font-bold text-base text-clinic-ink">
+                Poli Umum
+              </h3>
+              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                Pemeriksaan kesehatan umum, demam, flu, cek tekanan darah, gula darah, dan surat keterangan sehat.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-clinic-teal">07.30 – 21.00 WIB</span>
+              <button type="button" onclick="selectPoliAndScroll('Poli Umum')" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
+                Pilih Poli <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Poli Gigi -->
+          <div class="poli-card">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-tooth"></i>
+              </div>
+              <h3 class="font-heading font-bold text-base text-clinic-ink">
+                Poli Gigi & Mulut
+              </h3>
+              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                Pembersihan karang gigi (scaling), penambalan, pencabutan gigi, dan konsultasi kesehatan mulut.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-clinic-teal">08.00 – 16.00 WIB</span>
+              <button type="button" onclick="selectPoliAndScroll('Poli Gigi')" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
+                Pilih Poli <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Poli Anak -->
+          <div class="poli-card">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-baby"></i>
+              </div>
+              <h3 class="font-heading font-bold text-base text-clinic-ink">
+                Poli Anak & Kandungan
+              </h3>
+              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                Tumbuh kembang anak, imunisasi dasar, pemeriksaan kehamilan (ANC), dan USG kandungan.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-clinic-teal">07.00 - 13.00 WIB</span>
+              <button type="button" onclick="selectPoliAndScroll('Poli Anak')" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
+                Pilih Poli <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- IGD layanan 24 Jam -->
+          <div class="poli-card">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-clinic-teal text-white flex items-center justify-center text-lg mb-3">
+                <i class="fa-solid fa-truck-medical"></i>
+              </div>
+              <h3 class="font-heading font-bold text-base text-clinic-ink">
+                IGD & Persalinan
+              </h3>
+              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                Penanganan darurat medis, perawatan luka, observasi cepat, dan persalinan siaga 24 jam tanpa antre.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-bold text-clinic-teal">Siaga 24 Jam</span>
+              <a href="tel:0262119240" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
+                Hubungi IGD <i class="fa-solid fa-phone text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section Pendaftaran online -->
+      <section id="pendaftaran" class="scroll-mt-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          
+          <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 border border-clinic-peach/70 shadow-sm">
+            <div class="mb-5">
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-clinic-ink mt-2">
+                Daftar Jadwal Pemeriksaan
+              </h2>
+              <div class="pb-4 mb-5 border-b border-clinic-cream"></div>
+              <p class="text-sm text-clinic-muted">
+                Mohon isi data pasien dengan benar untuk keperluan pendataan dan mendapatkan nomor antrean otomatis!
+              </p>
+            </div>
+
+            <!-- Form Pendaftaran Online -->
+            <form id="registrationForm" class="space-y-4">
+              <!-- Pilihan Status Pasien (Baru / Lama) -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-clinic-muted mb-2">
+                  Kategori Pasien *
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="patientStatus" value="Baru" class="peer sr-only" checked />
+                    <div class="p-3 rounded-2xl border-2 border-clinic-cream bg-clinic-bg/60 peer-checked:border-clinic-teal peer-checked:bg-clinic-mint/25 text-center transition">
+                      <i class="fa-solid fa-user-plus text-clinic-teal mb-1 block"></i>
+                      <span class="font-heading font-semibold text-sm text-clinic-ink">
+                        Pasien Baru
+                      </span>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="patientStatus" value="Lama" class="peer sr-only" />
+                    <div class="p-3 rounded-2xl border-2 border-clinic-cream bg-clinic-bg/60 peer-checked:border-clinic-teal peer-checked:bg-clinic-mint/25 text-center transition">
+                      <i class="fa-solid fa-id-card text-clinic-teal mb-1 block"></i>
+                      <span class="font-heading font-semibold text-sm text-clinic-ink">
+                        Pasien Lama
+                      </span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Nama Lengkap dan NIK -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="patientName" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Nama Lengkap Pasien *
+                  </label>
+                  <input type="text" id="patientName" required placeholder="Contoh: Dinda Nurul Fadila" class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm" />
+                </div>
+
+                <div>
+                  <label for="patientIdNumber" id="patientIdLabel" class="block text-sm font-medium text-clinic-ink mb-1">
+                    NIK (16 Digit) *
+                  </label>
+                  <input type="text" id="patientIdNumber" required maxlength="20" placeholder="Masukkan 16 digit NIK sesuai KTP/KK" class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm" />
+                </div>
+              </div>
+
+              <!-- Nomor whatsapp dan Jenis layanan -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="patientWhatsapp" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Nomor WhatsApp *
+                  </label>
+                  <input type="tel" id="patientWhatsapp" required pattern="[0-9]{10,14}" title="Masukkan 10 sampai 14 digit angka nomor WhatsApp" placeholder="0812xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm" />
+                </div>
+                <div>
+                  <label for="paymentMethod" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Jenis Layanan
+                  </label>
+                  <select id="paymentMethod" class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm">
+                    <option value="Umum / Mandiri">Umum / Mandiri</option>
+                    <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Pilih Poli dan Dokter -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="poliSelect" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Pilih Poli / Spesialis *
+                  </label>
+                  <select id="poliSelect" required class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm">
+                    <option value="Poli Umum">Poli Umum</option>
+                    <option value="Poli Gigi">Poli Gigi & Mulut</option>
+                    <option value="Poli Anak">Poli Anak & Kandungan</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="doctorSelect" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Pilih Dokter *
+                  </label>
+                  <select id="doctorSelect" required class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm">
+                    <!-- Diisi otomatis oleh js sesuai Poli -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- Tanggal Kunjungan dan Keluhan Singkat -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="visitDate" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Tanggal Kunjungan *
+                  </label>
+                  <input type="date" id="visitDate" required class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm" />
+                </div>
+                <div>
+                  <label for="visitNote" class="block text-sm font-medium text-clinic-ink mb-1">
+                    Keluhan / Catatan (Opsional)
+                  </label>
+                  <input type="text" id="visitNote" placeholder="Contoh: Kontrol rutin / Demam 2 hari" class="w-full px-4 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal text-sm" />
+                </div>
+              </div>
+
+              <!-- Tombol Submit -->
+              <div class="pt-2">
+                <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-clinic-teal hover:bg-clinic-tealDark text-white font-heading font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Daftar & Ambil Nomor Antrean
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Kalender Pengingat -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-7 border border-clinic-mint/80 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-clinic-mint/40 text-clinic-ink text-xs font-semibold">
+                  <i class="fa-regular fa-calendar-check mr-1 text-clinic-teal"></i> Kalender Pengingat
+                </span>
+                <h2 class="font-heading text-xl font-bold text-clinic-ink mt-1.5">
+                  Jadwal & Pengingat Kontrol
+                </h2>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" id="prevMonthBtn" aria-label="Bulan Sebelumnya" class="w-8 h-8 rounded-xl bg-clinic-bg hover:bg-clinic-cream flex items-center justify-center text-clinic-ink border border-clinic-peach/60">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button type="button" id="nextMonthBtn" aria-label="Bulan Berikutnya" class="w-8 h-8 rounded-xl bg-clinic-bg hover:bg-clinic-cream flex items-center justify-center text-clinic-ink border border-clinic-peach/60">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Header Bulan & Tahun -->
+            <div class="text-center font-heading font-bold text-base text-clinic-teal bg-clinic-bg py-2 rounded-xl border border-clinic-cream mb-3" id="calendarMonthLabel">
+              Memuat Kalender...
+            </div>
+
+            <div class="grid grid-cols-7 text-center text-xs font-semibold text-clinic-muted mb-1.5">
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+
+            <!-- Grid Tanggal Kalender -->
+            <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1 text-center text-xs sm:text-sm">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+
+            <!-- Warna Kalender -->
+            <div class="mt-4 pt-3 border-t border-clinic-cream flex flex-wrap items-center gap-4 text-xs text-clinic-muted">
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-clinic-teal inline-block"></span> Jadwal Terdaftar
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-clinic-peach inline-block"></span> Pengingat Rutin
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full border-2 border-clinic-teal inline-block"></span> Hari Ini
+              </span>
+            </div>
+
+            <!-- Daftar Pengingat Aktif + Tambah Pengingat Rutin -->
+            <div class="mt-4 bg-clinic-bg rounded-2xl p-3.5 border border-clinic-peach/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-heading font-semibold text-xs text-clinic-ink">Daftar Pengingat Anda</span>
+                <button type="button" id="openReminderModalBtn" class="text-xs font-semibold text-clinic-teal hover:underline flex items-center gap-1">
+                  <i class="fa-solid fa-plus"></i> Tambah Pengingat Rutin
+                </button>
+              </div>
+              <ul id="reminderList" class="space-y-2 max-h-36 overflow-y-auto text-xs">
+                <!-- Diisi dinamis oleh JS -->
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section Profil Dokter -->
+      <section id="dokter" class="scroll-mt-28">
+        <div class="mb-6">
+          <span class="px-3 py-1 rounded-full bg-clinic-mint/40 text-clinic-ink text-xs font-semibold">
+            <i class="fa-solid fa-user-doctor mr-1 text-clinic-teal"></i> Tim Medis Profesional
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-clinic-ink mt-2">
+            Profil & Jadwal Dokter
+          </h2>
+          <p class="text-sm text-clinic-muted">
+            Temukan dokter spesialis sesuai kebutuhan Anda atau kirimkan kritik & saran secara anonim.
+          </p>
+        </div>
+
+        <div id="slideDokter" class="relative overflow-hidden">
+          <div class="dokter-carousel-inner" id="dokterCarouselTrack">
+
+            <!-- dokter 1 -->
+            <article class="card card-dokter">
+              <img src="Media/soobinn.jpg" alt="dr. Soobin Pratama" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>dr. Soobin Pratama</strong><br>
+                  <span>Poli Anak</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Senin 07.00 - 13.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Anak', 'dr. Soobin Pratama')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-1', 'dr. Soobin Pratama')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 2 -->
+            <article class="card card-dokter">
+              <img src="Media/yeonjun.jpg" alt="drg. Yeonjun Bumihara" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>drg. Yeonjun Bumihara</strong><br>
+                  <span>Poli Gigi</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Kamis 08.00 - 15.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Gigi', 'drg. Yeonjun Bumihara')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-2', 'drg. Yeonjun Bumihara')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 3 -->
+            <article class="card card-dokter">
+              <img src="Media/boemgyu.jpg" alt="dr. Beomgyu Wijaya" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>dr. Beomgyu Wijaya</strong><br>
+                  <span>Poli Umum</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Selasa 09.00 - 15.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Umum', 'dr. Beomgyu Wijaya')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-3', 'dr. Beomgyu Wijaya')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 4 -->
+            <article class="card card-dokter">
+              <img src="Media/taehyun.jpg" alt="dr. Taehyun Saputra" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>dr. Taehyun Saputra</strong><br>
+                  <span>Poli Umum</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Rabu 08.00 - 14.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Umum', 'dr. Taehyun Saputra')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-4', 'dr. Taehyun Saputra')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 5 -->
+            <article class="card card-dokter">
+              <img src="Media/hueningkai.jpg" alt="drg. Huening Kai" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>drg. Huening Kai</strong><br>
+                  <span>Poli Gigi</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Jumat 08.00 - 14.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Gigi', 'drg. Huening Kai')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-5', 'drg. Huening Kai')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button id="prevDokterBtn" type="button" aria-label="Slide Dokter Sebelumnya" class="dokter-nav-btn left-3">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="nextDokterBtn" type="button" aria-label="Slide Dokter Berikutnya" class="dokter-nav-btn right-3">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between px-1">
+          <div id="dokterSlideDots" class="flex items-center gap-2"></div>
+          <span id="dokterSlideCounter" class="text-xs text-clinic-muted font-medium">Slide 1 dari 2</span>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer id="kontak" class="mt-12 bg-clinic-ink text-clinic-bg border-t-4 border-clinic-teal scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div>
+        <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">
+          Layanan Gawat Darurat (IGD) & Ambulans
+        </h3>
+        <p class="text-sm text-white/90 mt-1">
+          Butuh pertolongan medis segera? Kami siaga 24 jam! Hubungi call center darurat Klinik kapan saja
+        </p>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-3 w-full lg:w-auto">
+        <a href="tel:0262119240"
+          class="flex-1 sm:flex-none justify-center px-5 py-2.5 rounded-2xl bg-white text-clinic-ink font-heading font-bold text-sm hover:bg-clinic-cream transition flex items-center gap-2 shadow">
+          <i class="fa-solid fa-phone-volume text-clinic-teal"></i> IGD: (0262) 119-240
+        </a>
+
+        <a href="https://wa.me/6283159789496?text=Halo%20Klinik,%20saya%20membutuhkan%20bantuan%20informasi"
+          target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none justify-center px-5 py-2.5 rounded-2xl bg-clinic-mint text-clinic-ink font-heading font-bold text-sm hover:bg-clinic-cream transition flex items-center gap-2 shadow">
+          <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Pendaftaran
+        </a>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-white/10 text-xs text-white/60">
+        <p>&copy; 2026 Dindanf. Dirancang untuk Tugas Besar Pemrograman Internet.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- pop-up notifikasi giliran tiba -->
+  <div id="queueTurnModal" class="hidden fixed inset-0 z-50 bg-clinic-ink/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border-2 border-clinic-teal shadow-2xl text-center">
+      <div class="w-16 h-16 rounded-full bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-3xl mx-auto mb-4">
+        <i class="fa-solid fa-bell-concierge"></i>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-clinic-cream text-clinic-ink text-xs font-bold uppercase">
+        Panggilan Antrean Klinik
+      </span>
+      <h3 class="font-heading text-2xl font-bold text-clinic-ink mt-2">
+        Giliran Anda Telah Tiba!
+      </h3>
+      <p class="text-sm text-clinic-muted mt-2">
+        Nomor antrean <strong id="modalTurnNumber" class="text-clinic-teal text-base">A-006</strong> atas nama <strong id="modalTurnPatient">Pasien</strong> silakan menuju ke ruang pemeriksaan <strong id="modalTurnPoli">Poli Umum</strong>.
+      </p>
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <button type="button" id="closeQueueTurnModalBtn" class="w-full py-3 px-5 rounded-2xl bg-clinic-teal hover:bg-clinic-tealDark text-white font-heading font-bold text-sm transition">
+          Siap, Saya Menuju Poli
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- pop-up form kritik saran dokter -->
+  <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-clinic-ink/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-clinic-peach shadow-2xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-clinic-cream">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-clinic-mint/40 text-clinic-ink text-xs font-semibold">
+            <i class="fa-solid fa-user-secret mr-1 text-clinic-teal"></i> 100% Anonim & Rahasia
+          </span>
+          <h3 class="font-heading text-xl font-bold text-clinic-ink mt-1">
+            Kritik & Saran untuk Dokter
+          </h3>
+          <p id="feedbackDoctorTarget" class="text-xs text-clinic-teal font-semibold mt-0.5">
+            Target: 
+          </p>
+        </div>
+        <button type="button" id="closeFeedbackModalBtn" aria-label="Tutup Modal" class="w-9 h-9 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="anonymousFeedbackForm" class="mt-4 space-y-4">
+        <input type="hidden" id="feedbackDoctorId" />
+
+        <div>
+          <label class="block text-sm font-medium text-clinic-ink mb-1.5">Penilaian Pelayanan</label>
+          <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+            <label class="cursor-pointer">
+              <input type="radio" name="feedbackRating" value="Sangat Puas" class="peer sr-only" checked />
+              <div class="p-2.5 rounded-xl border border-clinic-peach bg-clinic-bg peer-checked:bg-clinic-teal peer-checked:text-white text-center transition">
+                😊 Sangat Puas
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="feedbackRating" value="Cukup Baik" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border border-clinic-peach bg-clinic-bg peer-checked:bg-clinic-teal peer-checked:text-white text-center transition">
+                🙂 Cukup Baik
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="feedbackRating" value="Perlu Perbaikan" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border border-clinic-peach bg-clinic-bg peer-checked:bg-clinic-teal peer-checked:text-white text-center transition">
+                📝 Perlu Perbaikan
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="feedbackMessage" class="block text-sm font-medium text-clinic-ink mb-1.5">
+            Pesan Kritik / Saran Anda *
+          </label>
+          <textarea
+            id="feedbackMessage"
+            rows="4"
+            required
+            placeholder="Tuliskan masukan Anda mengenai keramahan, ketepatan waktu, atau penjelasan dokter. Identitas Anda tidak akan direkam..."
+            class="w-full px-4 py-3 rounded-2xl bg-clinic-bg border border-clinic-peach text-sm text-clinic-ink focus:outline-none focus:ring-2 focus:ring-clinic-teal/40 focus:border-clinic-teal resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancelFeedbackBtn" class="px-4 py-2.5 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink text-sm font-semibold transition">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white font-heading font-semibold text-sm shadow transition">
+            Kirim Masukan Anonim
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- pengingat kalender -->
+  <div id="reminderModal" class="hidden fixed inset-0 z-50 bg-clinic-ink/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-clinic-mint shadow-2xl">
+
+      <div class="flex items-center justify-between pb-3 border-b border-clinic-cream">
+        <h3 class="font-heading text-lg font-bold text-clinic-ink">
+          Tambah Pengingat Jadwal
+        </h3>
+        <button type="button" id="closeReminderModalBtn" aria-label="Tutup Modal" class="w-8 h-8 rounded-xl bg-clinic-bg hover:bg-clinic-cream flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="customReminderForm" class="mt-4 space-y-3.5">
+        <div>
+          <label for="reminderTitle" class="block text-sm font-medium text-clinic-ink mb-1">
+            Judul Pengingat *
+          </label>
+          <input type="text" id="reminderTitle" required placeholder="Contoh: Kontrol Gigi / Ambil Obat Rutin" class="w-full px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach text-sm focus:outline-none focus:border-clinic-teal" />
+        </div>
+
+        <div>
+          <label for="reminderDate" class="block text-sm font-medium text-clinic-ink mb-1">
+            Tanggal Pengingat *
+          </label>
+          <input type="date" id="reminderDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-clinic-bg border border-clinic-peach text-sm focus:outline-none focus:border-clinic-teal" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelReminderBtn" class="px-4 py-2 rounded-xl bg-clinic-bg text-sm font-semibold">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-clinic-teal text-white font-heading font-semibold text-sm">
+            Simpan Pengingat
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Notification box -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- File JavaScript Eksternal -->
+  <script src="java.js"></script>
+  
+</body>
+</html>

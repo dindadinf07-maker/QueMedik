@@ -1,0 +1,224 @@
+:root {
+  --bg-primary: #fffaf2;
+  --accent-cream: #ffe5c4;
+  --accent-peach: #f7cfa0;
+  --accent-mint: #a2d6c4;
+  --brand-teal: #4f8f8a;
+  --brand-teal-dark: #3b716d;
+  --text-main: #243b39;
+  --text-muted: #5c7270;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* slider section informasi */
+.slider-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide-item {
+  min-width: 100%;
+}
+
+/* slider profil dokter */
+.dokter-carousel-inner {
+  display: flex;
+  width: 100%;
+  gap: 1.5rem;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.card-dokter {
+  flex-shrink: 0;
+  /* Default Mobile (< 640px): 1 kartu penuh */
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid rgba(247, 207, 160, 0.75);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(36, 59, 57, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Layar Setengah / Tablet (640px - 1023px): pas 2 kartu sejajar */
+@media (min-width: 640px) {
+  .card-dokter {
+    width: calc((100% - 1.5rem) / 2);
+  }
+}
+
+/* Layar Desktop (>= 1024px): pas 3 kartu sejajar */
+@media (min-width: 1024px) {
+  .card-dokter {
+    width: calc((100% - 3rem) / 3);
+  }
+}
+
+.card-dokter:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(36, 59, 57, 0.08);
+}
+
+.card-dokter img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  background-color: var(--accent-cream);
+  display: block;
+}
+
+.card-dokter-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.card-dokter-body p {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+
+.card-dokter-body p strong {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.card-dokter-body p span {
+  color: var(--brand-teal);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.card-dokter-body p small {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.card-dokter-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.btn-daftar-dokter {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.75rem;
+  background-color: var(--brand-teal);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-daftar-dokter:hover {
+  background-color: var(--brand-teal-dark);
+}
+
+.btn-saran-dokter {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.75rem;
+  background-color: var(--accent-cream);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-saran-dokter:hover {
+  background-color: var(--accent-peach);
+}
+
+.dokter-nav-btn {
+  position: absolute;
+  top: 130px;
+  transform: translateY(-50%);
+  z-index: 30;
+  cursor: pointer;
+  pointer-events: auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: rgba(36, 59, 57, 0.75);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dokter-nav-btn:hover {
+  background-color: var(--brand-teal);
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* animasi kalender */
+.calendar-day {
+  aspect-ratio: 1 / 1;
+  transition: all 0.2s ease;
+}
+.calendar-day:hover:not(:disabled) {
+  background-color: var(--accent-cream);
+  transform: translateY(-2px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-mint);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-teal);
+}
+
+/* poli klinik */
+.poli-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(247, 207, 160, 0.75);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(36, 59, 57, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.poli-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-teal);
+  box-shadow: 0 12px 24px rgba(79, 143, 138, 0.12);
+}
+
+.poli-card button i,
+.poli-card a i {
+  transition: transform 0.2s ease;
+}
+
+.poli-card button:hover i,
+.poli-card a:hover i {
+  transform: translateX(3px);
+}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antrean & Tiket Bukti Pendaftaran — QueMedik</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clinic: {
+              bg: '#fffaf2',
+              cream: '#ffe5c4',
+              peach: '#f7cfa0',
+              mint: '#a2d6c4',
+              teal: '#4f8f8a',
+              tealDark: '#3b716d',
+              ink: '#243b39',
+              muted: '#5c7270'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      main { padding: 0 !important; display: block !important; }
+      #ticketPrintArea { box-shadow: none !important; border: 2px solid #4f8f8a !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-clinic-bg text-clinic-ink font-body min-h-screen flex flex-col antialiased selection:bg-clinic-mint selection:text-clinic-ink">
+
+  <!-- NAVBAR -->
+  <header class="no-print sticky top-0 z-40 w-full bg-clinic-bg/95 backdrop-blur-md border-b border-clinic-peach/50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        
+        <!-- Logo Klinik -->
+        <a href="index.html#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-clinic-teal text-white flex items-center justify-center shadow-md group-hover:bg-clinic-tealDark transition">
+            <i class="fa-solid fa-heart-pulse text-xl"></i>
+          </div>
+          <div>
+            <span class="font-heading font-bold text-lg sm:text-xl text-clinic-ink block leading-tight">
+              Que<span class="text-clinic-teal">Medik</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Utama Desktop -->
+        <nav class="hidden xl:flex items-center gap-1 order-2 lg:order-3 text-sm font-medium">
+          <a href="index.html#beranda" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Beranda</a>
+          <a href="index.html#informasi" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Informasi Terbaru</a>
+          <a href="index.html#layanan" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Layanan Poli</a>
+          <a href="index.html#pendaftaran" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Daftar</a>
+          <a href="tiket.html" class="px-3 py-2 rounded-xl bg-clinic-cream/80 text-clinic-teal font-semibold transition">Antrean</a>
+          <a href="riwayat.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition flex items-center gap-1.5">
+            Riwayat Daftar
+            <span id="navHistoryBadge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-clinic-teal text-white rounded-full">0</span>
+          </a>
+          <a href="index.html#dokter" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Profil Dokter</a>
+          <a href="index.html#kontak" class="px-3 py-2 rounded-xl bg-clinic-mint/40 text-clinic-ink hover:bg-clinic-mint/70 transition">Kontak</a>
+        </nav>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka Menu Navigasi"
+          class="xl:hidden order-2 p-2.5 rounded-xl bg-clinic-cream/80 text-clinic-ink hover:bg-clinic-peach/70 transition"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobileMenuDrawer" class="hidden xl:hidden pb-4 pt-2 border-t border-clinic-peach/40 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
+        <a href="index.html#beranda" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Beranda</a>
+        <a href="index.html#informasi" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Informasi Terbaru</a>
+        <a href="index.html#layanan" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Layanan Poli</a>
+        <a href="index.html#pendaftaran" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Reservasi pemeriksaan</a>
+        <a href="tiket.html" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Antrean</a>
+        <a href="riwayat.html" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Riwayat Daftar</a>
+        <a href="index.html#dokter" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Profil Dokter</a>
+        <a href="index.html#kontak" class="px-3 py-2.5 rounded-xl bg-clinic-mint/50 hover:bg-clinic-mint text-center font-semibold">Kontak & IGD</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA RESPONSIF -->
+  <main class="flex-1 w-full flex items-center justify-center px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="max-w-6xl w-full mx-auto space-y-4">
+
+      <!-- BARIS NAVIGASI & KONTROL TIKET (ADAPTIF MOBILE & DESKTOP) -->
+      <div class="no-print grid grid-cols-12 gap-y-3 lg:gap-x-6 items-center">
+        
+        <!-- 1. Kembali ke Beranda (Di HP: Kiri atas | Di Desktop: Baris atas penuh) -->
+        <div class="col-span-5 sm:col-span-6 lg:col-span-12">
+          <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-clinic-teal hover:text-clinic-tealDark transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </a>
+        </div>
+
+        <!-- 2. Tombol Batalkan & Cetak (Di HP: Sebelah kanan Kembali ke Beranda | Di Desktop: Kanan sejajar bar geser tiket) -->
+        <div id="topActionButtons" class="hidden col-span-7 sm:col-span-6 lg:col-span-5 lg:order-3 flex items-center justify-end gap-1.5 sm:gap-2">
+          <button type="button" onclick="cancelActiveTicket()" class="px-3 sm:px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-heading font-semibold transition text-center whitespace-nowrap">
+            <i class="fa-solid fa-xmark mr-1"></i> Batalkan<span class="hidden sm:inline"> Antrean</span>
+          </button>
+          <button type="button" onclick="window.print()" class="px-3 sm:px-4 py-2 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-heading font-semibold transition shadow-sm text-center whitespace-nowrap">
+            <i class="fa-solid fa-print mr-1"></i> Cetak<span class="hidden sm:inline"> / Simpan PDF</span>
+          </button>
+        </div>
+
+        <!-- 3. Bar Geser Tiket (Di HP: Baris ke-2 di bawah Kembali & Batalkan | Di Desktop: Kiri tepat di atas kotak tiket) -->
+        <div id="ticketSwitcherWrapper" class="hidden col-span-12 lg:col-span-7 lg:order-2">
+          <div id="ticketSwitcherBar" class="hidden bg-white border border-clinic-peach rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 shadow-sm">
+            <button id="prevTicketBtn" type="button" class="px-3 py-1.5 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink text-xs font-heading font-semibold transition flex items-center gap-1.5 border border-clinic-peach/60">
+              <i class="fa-solid fa-chevron-left text-[10px] text-clinic-teal"></i> Sebelumnya
+            </button>
+            <span id="ticketCounterLabel" class="font-heading font-bold text-xs text-clinic-ink">
+              Tiket 1 dari 1
+            </span>
+            <button id="nextTicketBtn" type="button" class="px-3 py-1.5 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink text-xs font-heading font-semibold transition flex items-center gap-1.5 border border-clinic-peach/60">
+              Berikutnya <i class="fa-solid fa-chevron-right text-[10px] text-clinic-teal"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- jika belum mendaftar -->
+      <div id="emptyTicketState" class="bg-white rounded-3xl border-2 border-dashed border-clinic-peach p-6 sm:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-clinic-cream text-clinic-ink text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-ticket text-clinic-teal"></i> Status Antrean: Belum Terdaftar
+            </div>
+            <h1 class="font-heading font-bold text-2xl sm:text-3xl text-clinic-ink mt-3">
+              Anda Belum Memiliki Nomor Antrean Aktif
+            </h1>
+            <p class="text-sm sm:text-base text-clinic-muted mt-2.5 leading-relaxed">
+              Nomor antrean dan bukti tiket pemeriksaan masih kosong karena Anda belum mengisi formulir reservasi. Daftarkan kunjungan Anda secara online untuk mendapatkan nomor antrean tanpa perlu menunggu lama di loket.
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a href="index.html#pendaftaran" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-clinic-teal hover:bg-clinic-tealDark text-white font-heading font-semibold text-sm shadow transition">
+                <i class="fa-solid fa-file-pen"></i> Isi Formulir Pendaftaran
+              </a>
+              <a href="index.html#dokter" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink border border-clinic-peach font-heading font-semibold text-sm transition">
+                <i class="fa-solid fa-user-doctor text-clinic-teal"></i> Cek Jadwal Dokter
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-clinic-bg rounded-2xl border border-clinic-peach/60 p-5 sm:p-6 space-y-3.5">
+            <h2 class="font-heading font-bold text-sm text-clinic-ink flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-clinic-teal"></i> Cara Mendapatkan Tiket Antrean
+            </h2>
+            <div class="flex items-start gap-3 text-xs text-clinic-muted">
+              <span class="w-6 h-6 rounded-full bg-clinic-teal text-white font-bold flex items-center justify-center shrink-0">1</span>
+              <p>Pilih <strong>Poli Tujuan</strong>, dokter pemeriksa, dan tanggal kunjungan pada formulir pendaftaran.</p>
+            </div>
+            <div class="flex items-start gap-3 text-xs text-clinic-muted">
+              <span class="w-6 h-6 rounded-full bg-clinic-teal text-white font-bold flex items-center justify-center shrink-0">2</span>
+              <p>Sistem otomatis menerbitkan <strong>Nomor Antrean</strong> dan <strong>Kode Booking</strong> secara instan.</p>
+            </div>
+            <div class="flex items-start gap-3 text-xs text-clinic-muted">
+              <span class="w-6 h-6 rounded-full bg-clinic-teal text-white font-bold flex items-center justify-center shrink-0">3</span>
+              <p>Simpan atau cetak tiket ini untuk ditunjukkan ke petugas loket klinik saat tiba.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- jika sudah daftar -->
+      <div id="ticketCard" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- bukti daftar dan antrean -->
+        <div id="ticketPrintArea" class="lg:col-span-7 bg-white rounded-3xl border-2 border-clinic-peach shadow-lg overflow-hidden flex flex-col">
+          <!-- Header dan Nomor Antrean -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 bg-clinic-cream/50 border-b border-dashed border-clinic-peach">
+            <div class="sm:col-span-5 bg-clinic-teal text-white p-5 flex flex-col items-center justify-center text-center">
+              <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center mb-2 text-xl">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <h1 class="font-heading font-bold text-lg">QueMedik</h1>
+              <p class="text-[11px] text-white/90 mt-0.5">Bukti Reservasi Klinik</p>
+              <span class="inline-block mt-2.5 px-2.5 py-0.5 rounded-full bg-white text-clinic-ink text-[10px] font-bold uppercase tracking-wider">
+                Terdaftar Online
+              </span>
+            </div>
+
+            <div class="sm:col-span-7 p-5 flex flex-col items-center justify-center text-center">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-clinic-muted">Nomor Antrean Anda</span>
+              <div id="ticketQueueCode" class="font-heading text-4xl sm:text-5xl font-extrabold text-clinic-teal my-1"></div>
+              <p class="text-xs font-mono font-bold text-clinic-ink bg-white/80 px-3 py-1 rounded-lg border border-clinic-peach/70">
+                Kode Booking: <span id="ticketBookingCode"></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- detail data pasien -->
+          <div class="p-5 sm:p-6 space-y-2.5 text-sm">
+            <div class="flex justify-between gap-4 py-1.5 border-b border-clinic-cream">
+              <span class="text-clinic-muted">Nama Pasien</span>
+              <strong id="tName" class="text-clinic-ink text-right"></strong>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-clinic-cream">
+              <span class="text-clinic-muted">Kategori / Penjamin</span>
+              <strong id="tCategory" class="text-clinic-ink text-right"></strong>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-clinic-cream">
+              <span class="text-clinic-muted">NIK / No. RM</span>
+              <strong id="tIdNumber" class="text-clinic-ink text-right"></strong>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-clinic-cream">
+              <span class="text-clinic-muted">Poli Tujuan</span>
+              <strong id="tPoli" class="text-clinic-teal text-right"></strong>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-clinic-cream">
+              <span class="text-clinic-muted">Dokter Pemeriksa</span>
+              <strong id="tDoctor" class="text-clinic-ink text-right"></strong>
+            </div>
+            <div class="flex justify-between gap-4 py-1.5 border-b border-clinic-cream">
+              <span class="text-clinic-muted">Tanggal Kunjungan</span>
+              <strong id="tDate" class="text-clinic-ink text-right"></strong>
+            </div>
+            <div class="flex justify-between gap-4 py-1">
+              <span class="text-clinic-muted">Keluhan / Catatan</span>
+              <span id="tNote" class="text-clinic-ink text-right font-medium"></span>
+            </div>
+          </div>
+
+          <!-- Catatan Bawah Struk -->
+          <div class="px-5 py-3.5 bg-clinic-bg border-t border-clinic-cream text-center text-xs text-clinic-muted leading-relaxed">
+            Tunjukkan bukti pendaftaran ini kepada petugas loket maksimal <strong>15 menit sebelum</strong> jadwal dimulai.
+          </div>
+        </div>
+
+        <!-- informasi persiapan kunjungan -->
+        <div class="no-print lg:col-span-5 flex flex-col justify-start gap-4">
+          <div class="bg-white rounded-3xl border border-clinic-peach/80 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div>
+                <h2 class="font-heading font-bold text-base text-clinic-ink">Persiapan Kunjungan</h2>
+                <p class="text-xs text-clinic-muted">Panduan singkat saat tiba di klinik</p>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-xs text-clinic-ink leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check-circle text-clinic-teal mt-0.5"></i>
+                <span>Bawa kartu identitas asli (<strong>KTP/KK</strong>) atau kartu kepesertaan <strong>BPJS Kesehatan</strong> jika menggunakan jaminan BPJS.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check-circle text-clinic-teal mt-0.5"></i>
+                <span>Lakukan verifikasi kehadiran di <strong>Loket Pendaftaran Utama</strong> dengan menyebutkan Kode Booking Anda.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check-circle text-clinic-teal mt-0.5"></i>
+                <span>Jika berhalangan hadir, Anda dapat membatalkan tiket ini agar slot antrean dapat digunakan pasien lain.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kotak Daftar Baru & Riwayat -->
+          <div class="bg-clinic-cream/60 rounded-3xl border border-clinic-peach p-5 sm:p-6 space-y-3">
+            <p class="text-xs font-semibold text-clinic-ink">Butuh membuat reservasi untuk anggota keluarga lain?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="index.html#pendaftaran" class="px-4 py-2.5 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-heading font-semibold text-center transition shadow-sm">
+                <i class="fa-solid fa-plus mr-1"></i> Daftar Baru
+              </a>
+              <a href="riwayat.html" class="px-4 py-2.5 rounded-xl bg-white hover:bg-clinic-bg text-clinic-ink border border-clinic-peach text-xs font-heading font-semibold text-center transition">
+                <i class="fa-solid fa-clock-rotate-left mr-1 text-clinic-teal"></i> Semua Riwayat
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="no-print w-full bg-clinic-ink text-clinic-bg border-t-4 border-clinic-teal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
+      <p>&copy; 2026 QueMedik — Dindanf. Tugas Besar Pemrograman Internet.</p>
+      <div class="flex items-center gap-4">
+        <a href="tel:0262119240" class="hover:text-clinic-mint transition">
+          <i class="fa-solid fa-phone-volume text-clinic-mint mr-1"></i> IGD 24 Jam: (0262) 119-240
+        </a>
+        <a href="index.html#pendaftaran" class="hover:text-clinic-mint transition">Daftar Baru</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let allSavedTickets = [];
+    let currentTicketIndex = 0;
+
+    function formatIndoDate(isoStr) {
+      if (!isoStr) return '-';
+      const [y, m, d] = isoStr.split('-');
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
+    }
+
+    function renderTicketByIndex(index) {
+      const emptyState = document.getElementById('emptyTicketState');
+      const ticketCard = document.getElementById('ticketCard');
+      const topActions = document.getElementById('topActionButtons');
+      const switcherWrapper = document.getElementById('ticketSwitcherWrapper');
+      const switcherBar = document.getElementById('ticketSwitcherBar');
+      const counterLabel = document.getElementById('ticketCounterLabel');
+      const navBadge = document.getElementById('navHistoryBadge');
+
+      if (navBadge) {
+        if (allSavedTickets.length > 0) {
+          navBadge.textContent = allSavedTickets.length;
+          navBadge.classList.remove('hidden');
+        } else {
+          navBadge.classList.add('hidden');
+        }
+      }
+
+      if (allSavedTickets.length === 0) {
+        emptyState.classList.remove('hidden');
+        ticketCard.classList.add('hidden');
+        topActions.classList.add('hidden');
+        if (switcherWrapper) switcherWrapper.classList.add('hidden');
+        return;
+      }
+
+      currentTicketIndex = ((index % allSavedTickets.length) + allSavedTickets.length) % allSavedTickets.length;
+      const ticket = allSavedTickets[currentTicketIndex];
+      sessionStorage.setItem('ksb_latest_ticket', JSON.stringify(ticket));
+
+      emptyState.classList.add('hidden');
+      ticketCard.classList.remove('hidden');
+      topActions.classList.remove('hidden');
+      if (switcherWrapper) switcherWrapper.classList.remove('hidden');
+
+      if (allSavedTickets.length > 1) {
+        switcherBar.classList.remove('hidden');
+        counterLabel.textContent = `Tiket ${currentTicketIndex + 1} dari ${allSavedTickets.length}`;
+      } else {
+        switcherBar.classList.add('hidden');
+      }
+
+      document.getElementById('ticketQueueCode').textContent = ticket.queueCode;
+      document.getElementById('ticketBookingCode').textContent = ticket.bookingCode;
+      document.getElementById('tName').textContent = ticket.name;
+      document.getElementById('tCategory').textContent = `Pasien ${ticket.status} (${ticket.payment})`;
+      document.getElementById('tIdNumber').textContent = ticket.idNumber;
+      document.getElementById('tPoli').textContent = ticket.poli;
+      document.getElementById('tDoctor').textContent = ticket.doctor;
+      document.getElementById('tDate').textContent = formatIndoDate(ticket.date);
+      document.getElementById('tNote').textContent = ticket.note;
+    }
+
+    function cancelActiveTicket() {
+      if (allSavedTickets.length === 0) return;
+      const target = allSavedTickets[currentTicketIndex];
+      const confirmCancel = confirm(`Apakah Anda yakin ingin membatalkan antrean ${target.queueCode} (${target.bookingCode})?`);
+      if (!confirmCancel) return;
+
+      allSavedTickets.splice(currentTicketIndex, 1);
+      localStorage.setItem('ksb_registrations_v1', JSON.stringify(allSavedTickets));
+
+      if (allSavedTickets.length > 0) {
+        if (currentTicketIndex >= allSavedTickets.length) {
+          currentTicketIndex = allSavedTickets.length - 1;
+        }
+        renderTicketByIndex(currentTicketIndex);
+      } else {
+        sessionStorage.removeItem('ksb_latest_ticket');
+        renderTicketByIndex(0);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      }
+
+      allSavedTickets = JSON.parse(localStorage.getItem('ksb_registrations_v1') || '[]');
+      const rawSession = sessionStorage.getItem('ksb_latest_ticket');
+
+      if (rawSession && allSavedTickets.length > 0) {
+        const latest = JSON.parse(rawSession);
+        const foundIdx = allSavedTickets.findIndex(t => t.bookingCode === latest.bookingCode);
+        currentTicketIndex = foundIdx !== -1 ? foundIdx : 0;
+      }
+
+      document.getElementById('prevTicketBtn').addEventListener('click', () => {
+        renderTicketByIndex(currentTicketIndex - 1);
+      });
+
+      document.getElementById('nextTicketBtn').addEventListener('click', () => {
+        renderTicketByIndex(currentTicketIndex + 1);
+      });
+
+      renderTicketByIndex(currentTicketIndex);
+    });
+  </script>
+</body>
+</html>

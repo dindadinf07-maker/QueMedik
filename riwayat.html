@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Pendaftaran — QueMedik</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clinic: {
+              bg: '#fffaf2',
+              cream: '#ffe5c4',
+              peach: '#f7cfa0',
+              mint: '#a2d6c4',
+              teal: '#4f8f8a',
+              tealDark: '#3b716d',
+              ink: '#243b39',
+              muted: '#5c7270'
+            }
+          },
+          fontFamily: {
+            heading: ['Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-clinic-bg text-clinic-ink font-body min-h-screen flex flex-col antialiased selection:bg-clinic-mint selection:text-clinic-ink">
+
+  <!-- NAVBAR (SERAGAM DENGAN INDEX.HTML & TIKET.HTML) -->
+  <header class="sticky top-0 z-40 w-full bg-clinic-bg/95 backdrop-blur-md border-b border-clinic-peach/50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        
+        <!-- Logo Klinik -->
+        <a href="index.html#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-clinic-teal text-white flex items-center justify-center shadow-md group-hover:bg-clinic-tealDark transition">
+            <i class="fa-solid fa-heart-pulse text-xl"></i>
+          </div>
+          <div>
+            <span class="font-heading font-bold text-lg sm:text-xl text-clinic-ink block leading-tight">
+              Que<span class="text-clinic-teal">Medik</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Utama Desktop -->
+        <nav class="hidden xl:flex items-center gap-1 order-2 lg:order-3 text-sm font-medium">
+          <a href="index.html#beranda" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Beranda</a>
+          <a href="index.html#informasi" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Informasi Terbaru</a>
+          <a href="index.html#layanan" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Layanan Poli</a>
+          <a href="index.html#pendaftaran" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Daftar</a>
+          <a href="tiket.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Antrean</a>
+          <a href="riwayat.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition flex items-center gap-1.5">
+            Riwayat Daftar
+            <span id="navHistoryBadge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-clinic-teal text-white rounded-full">0</span>
+          </a>
+          <a href="index.html#dokter" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Profil Dokter</a>
+          <a href="index.html#kontak" class="px-3 py-2 rounded-xl bg-clinic-mint/40 text-clinic-ink hover:bg-clinic-mint/70 transition">Kontak</a>
+        </nav>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka Menu Navigasi"
+          class="xl:hidden order-2 p-2.5 rounded-xl bg-clinic-cream/80 text-clinic-ink hover:bg-clinic-peach/70 transition"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobileMenuDrawer" class="hidden xl:hidden pb-4 pt-2 border-t border-clinic-peach/40 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
+        <a href="index.html#beranda" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Beranda</a>
+        <a href="index.html#informasi" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Informasi Terbaru</a>
+        <a href="index.html#layanan" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Layanan Poli</a>
+        <a href="index.html#pendaftaran" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Reservasi pemeriksaan</a>
+        <a href="tiket.html" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Antrean</a>
+        <a href="riwayat.html" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Riwayat Daftar</a>
+        <a href="index.html#dokter" class="px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Profil Dokter</a>
+        <a href="index.html#kontak" class="px-3 py-2.5 rounded-xl bg-clinic-mint/50 hover:bg-clinic-mint text-center font-semibold">Kontak & IGD</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA RESPONSIF -->
+  <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="max-w-6xl w-full mx-auto space-y-6">
+
+      <!-- Bar Navigasi Atas -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-clinic-teal hover:text-clinic-tealDark transition">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </a>
+        <div class="flex items-center gap-2">
+          <a href="index.html#pendaftaran" class="px-4 py-2 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-heading font-semibold transition shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i> Daftar Baru
+          </a>
+          <button id="clearAllHistoryBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-white hover:bg-red-50 text-clinic-ink hover:text-red-600 border border-clinic-peach text-xs font-heading font-semibold transition">
+            <i class="fa-regular fa-trash-can mr-1"></i> Bersihkan Semua
+          </button>
+        </div>
+      </div>
+
+      <!-- Header Ringkasan & Filter Poli -->
+      <div class="bg-white rounded-3xl border border-clinic-peach/80 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-clinic-cream">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-clinic-cream text-clinic-ink text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-clock-rotate-left text-clinic-teal"></i> Arsip Reservasi Lokal
+            </span>
+            <h1 class="font-heading font-bold text-2xl sm:text-3xl text-clinic-ink mt-2">
+              Riwayat Pendaftaran Anda
+            </h1>
+            <p class="text-xs sm:text-sm text-clinic-muted mt-1">
+              Tersimpan otomatis di perangkat Anda. Klik <strong>Lihat Tiket</strong> untuk membuka bukti antrean atau <strong>Batalkan</strong> jika berhalangan hadir.
+            </p>
+          </div>
+
+          <!-- Filter Berdasarkan Poli -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <select id="filterPoliSelect" aria-label="Filter Berdasarkan Poli" class="px-4 py-2.5 rounded-2xl bg-clinic-bg border border-clinic-peach text-xs sm:text-sm font-medium text-clinic-ink focus:outline-none focus:border-clinic-teal">
+              <option value="ALL">Semua Poli Tujuan</option>
+              <option value="Poli Umum">Poli Umum</option>
+              <option value="Poli Gigi">Poli Gigi & Mulut</option>
+              <option value="Poli Anak">Poli Anak & Kandungan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Wadah Daftar Kartu Riwayat (1 Kolom di HP, 2 Kolom di Tablet/Desktop) -->
+        <div id="riwayatListContainer" class="mt-6"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-clinic-ink text-clinic-bg border-t-4 border-clinic-teal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
+      <p>&copy; 2026 QueMedik — Dindanf. Tugas Besar Pemrograman Internet.</p>
+      <div class="flex items-center gap-4">
+        <a href="tel:0262119240" class="hover:text-clinic-mint transition">
+          <i class="fa-solid fa-phone-volume text-clinic-mint mr-1"></i> IGD 24 Jam: (0262) 119-240
+        </a>
+        <a href="index.html#pendaftaran" class="hover:text-clinic-mint transition">Daftar Baru</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    const STORAGE_KEY_REG = 'ksb_registrations_v1';
+    const STORAGE_KEY_LATEST = 'ksb_latest_ticket';
+
+    function formatIndoDate(isoStr) {
+      if (!isoStr) return '-';
+      const [y, m, d] = isoStr.split('-');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${Number(d)} ${months[Number(m) - 1]} ${y}`;
+    }
+
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const borderClass = type === 'warning' ? 'border-clinic-peach' : 'border-clinic-teal';
+      const iconHtml = type === 'warning'
+        ? '<i class="fa-solid fa-circle-exclamation text-amber-600 text-lg"></i>'
+        : '<i class="fa-solid fa-circle-check text-clinic-teal text-lg"></i>';
+
+      toast.className = `pointer-events-auto bg-white border-l-4 ${borderClass} rounded-2xl p-4 shadow-xl flex items-start gap-3 transition-all duration-300`;
+      toast.innerHTML = `
+        <div class="mt-0.5">${iconHtml}</div>
+        <div class="flex-1">
+          <h4 class="font-heading font-bold text-sm text-clinic-ink">${title}</h4>
+          <p class="text-xs text-clinic-muted mt-0.5 leading-relaxed">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3800);
+    }
+
+    function openSavedTicket(ticketId) {
+      const savedList = JSON.parse(localStorage.getItem(STORAGE_KEY_REG) || '[]');
+      const found = savedList.find(r => r.id === ticketId);
+      if (!found) return;
+      sessionStorage.setItem(STORAGE_KEY_LATEST, JSON.stringify(found));
+      window.location.href = 'tiket.html';
+    }
+
+    function cancelSavedTicket(ticketId) {
+      let savedList = JSON.parse(localStorage.getItem(STORAGE_KEY_REG) || '[]');
+      const target = savedList.find(r => r.id === ticketId);
+      if (!target) return;
+
+      const isConfirmed = confirm(`Batalkan pendaftaran ${target.bookingCode} (${target.name} - ${target.queueCode})?`);
+      if (!isConfirmed) return;
+
+      savedList = savedList.filter(r => r.id !== ticketId);
+      localStorage.setItem(STORAGE_KEY_REG, JSON.stringify(savedList));
+
+      const rawSession = sessionStorage.getItem(STORAGE_KEY_LATEST);
+      if (rawSession) {
+        const activeTicket = JSON.parse(rawSession);
+        if (activeTicket.id === ticketId) {
+          if (savedList.length > 0) {
+            sessionStorage.setItem(STORAGE_KEY_LATEST, JSON.stringify(savedList[0]));
+          } else {
+            sessionStorage.removeItem(STORAGE_KEY_LATEST);
+          }
+        }
+      }
+
+      renderRiwayatPage();
+      showToast('Pendaftaran Dibatalkan', `Tiket ${target.bookingCode} (${target.queueCode}) telah dihapus.`, 'warning');
+    }
+
+    function renderRiwayatPage() {
+      const container = document.getElementById('riwayatListContainer');
+      const navBadge = document.getElementById('navHistoryBadge');
+      const clearAllBtn = document.getElementById('clearAllHistoryBtn');
+      const filterPoli = document.getElementById('filterPoliSelect')?.value || 'ALL';
+
+      const allRegistrations = JSON.parse(localStorage.getItem(STORAGE_KEY_REG) || '[]');
+
+      if (navBadge) {
+        if (allRegistrations.length > 0) {
+          navBadge.textContent = allRegistrations.length;
+          navBadge.classList.remove('hidden');
+        } else {
+          navBadge.classList.add('hidden');
+        }
+      }
+
+      if (clearAllBtn) {
+        clearAllBtn.classList.toggle('hidden', allRegistrations.length === 0);
+      }
+
+      const filteredList = filterPoli === 'ALL'
+        ? allRegistrations
+        : allRegistrations.filter(item => item.poli === filterPoli);
+
+      if (allRegistrations.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 bg-clinic-bg rounded-3xl border-2 border-dashed border-clinic-peach">
+            <div class="w-14 h-14 rounded-2xl bg-clinic-cream text-clinic-teal flex items-center justify-center mx-auto mb-3 text-2xl">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <h2 class="font-heading font-bold text-lg text-clinic-ink">Belum Ada Riwayat Pendaftaran</h2>
+            <p class="text-xs sm:text-sm text-clinic-muted mt-1 max-w-md mx-auto">
+              Pendaftaran online yang Anda buat akan muncul di sini lengkap dengan nomor antrean dan bukti tiket.
+            </p>
+            <a href="index.html#pendaftaran" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-clinic-teal hover:bg-clinic-tealDark text-white font-heading font-semibold text-xs sm:text-sm shadow transition">
+              <i class="fa-solid fa-file-pen"></i> Buat Pendaftaran Sekarang
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      if (filteredList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 bg-clinic-bg rounded-2xl border border-dashed border-clinic-peach">
+            <p class="font-heading font-semibold text-sm text-clinic-ink">Tidak ada riwayat untuk ${filterPoli}</p>
+            <p class="text-xs text-clinic-muted mt-1">Pilih "Semua Poli Tujuan" pada filter di atas untuk melihat seluruh pendaftaran.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          ${filteredList.map(item => `
+            <div class="p-5 rounded-2xl bg-clinic-bg border border-clinic-peach/70 flex flex-col justify-between gap-4 hover:border-clinic-teal/60 transition">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-mono font-bold text-clinic-teal">${item.bookingCode}</span>
+                  <h3 class="font-heading font-bold text-lg text-clinic-ink mt-0.5">${item.name}</h3>
+                  <p class="text-xs text-clinic-muted mt-0.5">Pasien ${item.status} &bull; ${item.payment}</p>
+                </div>
+                <div class="text-right flex flex-col items-end">
+                  <span class="font-heading font-extrabold text-2xl text-clinic-teal leading-none">${item.queueCode}</span>
+                  <div class="mt-2 flex flex-wrap justify-end items-center gap-1.5">
+                    <button type="button" onclick="openSavedTicket('${item.id}')" class="px-3 py-1.5 rounded-xl bg-clinic-teal hover:bg-clinic-tealDark text-white text-xs font-semibold transition">
+                      <i class="fa-solid fa-receipt mr-1"></i> Lihat Tiket
+                    </button>
+                    <button type="button" onclick="cancelSavedTicket('${item.id}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition">
+                      <i class="fa-solid fa-xmark mr-0.5"></i> Batalkan
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-clinic-cream flex flex-wrap items-center justify-between gap-2 text-xs text-clinic-ink">
+                <span><i class="fa-solid fa-stethoscope text-clinic-teal mr-1"></i> ${item.poli} (${item.doctor})</span>
+                <span><i class="fa-regular fa-calendar text-clinic-teal mr-1"></i> ${formatIndoDate(item.date)}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Toggle Hamburger Menu Mobile
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      }
+
+      // Filter Poli
+      const filterSelect = document.getElementById('filterPoliSelect');
+      if (filterSelect) {
+        filterSelect.addEventListener('change', renderRiwayatPage);
+      }
+
+      // Tombol Bersihkan Semua
+      const clearAllBtn = document.getElementById('clearAllHistoryBtn');
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener('click', () => {
+          if (!confirm('Hapus seluruh riwayat pendaftaran dari perangkat ini?')) return;
+          localStorage.removeItem(STORAGE_KEY_REG);
+          sessionStorage.removeItem(STORAGE_KEY_LATEST);
+          renderRiwayatPage();
+          showToast('Riwayat Dibersihkan', 'Seluruh data riwayat pendaftaran lokal telah dihapus.', 'warning');
+        });
+      }
+
+      renderRiwayatPage();
+    });
+  </script>
+</body>
+</html>
