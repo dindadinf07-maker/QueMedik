@@ -70,13 +70,13 @@
           <a href="#beranda" class="px-3 py-2 rounded-xl bg-clinic-cream/80 text-clinic-teal font-semibold transition">Beranda</a>
           <a href="#informasi" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Informasi Terbaru</a>
           <a href="#layanan" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Layanan Poli</a>
+          <a href="#dokter" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Profil Dokter</a>
           <a href="#pendaftaran" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Daftar</a>
           <a href="tiket.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Antrean</a>
           <a href="riwayat.html" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition flex items-center gap-1.5">
             Riwayat Daftar
             <span id="navHistoryBadge" class="hidden px-1.5 py-0.5 text-[11px] font-bold bg-clinic-teal text-white rounded-full">0</span>
           </a>
-          <a href="#dokter" class="px-3 py-2 rounded-xl text-clinic-ink hover:bg-clinic-cream/70 hover:text-clinic-teal transition">Profil Dokter</a>
           <a href="#kontak" class="px-3 py-2 rounded-xl bg-clinic-mint/40 text-clinic-ink hover:bg-clinic-mint/70 transition">Kontak</a>
         </nav>
 
@@ -96,10 +96,10 @@
         <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-clinic-cream text-clinic-teal font-semibold text-center">Beranda</a>
         <a href="#informasi" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Informasi Terbaru</a>
         <a href="#layanan" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Layanan Poli</a>
+        <a href="#dokter" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Profil Dokter</a>
         <a href="#pendaftaran" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Reservasi Pemeriksaan</a>
         <a href="tiket.html" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Antrean</a>
         <a href="riwayat.html" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Riwayat Daftar</a>
-        <a href="#dokter" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/80 hover:bg-clinic-cream text-center">Profil Dokter</a>
         <a href="#kontak" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-clinic-mint/50 hover:bg-clinic-mint text-center font-semibold">Kontak & IGD</a>
       </nav>
     </div>
@@ -108,10 +108,10 @@
   <main class="space-y-12 pb-8">
     <!-- HERO Section -->
     <section id="beranda" class="scroll-mt-24">
-      <div class="relative w-full h-[320px] sm:h-[250px] lg:h-[250px] overflow-hidden bg-clinic-ink">
+      <div class="relative w-full h-[280px] sm:h-[250px] lg:h-[250px] overflow-hidden bg-clinic-ink">
         <img src="Media/ruang tunggu.jpg" alt="Ruang Tunggu Klinik QueMedik" class="w-full h-full object-cover object-center" />
         <div class="absolute inset-0 bg-black/45"></div>
-        <div class="absolute inset-0 max-w-4xl mx-auto px-4 flex flex-col items-center justify-end text-center pb-8 sm:pb-12">
+        <div class="absolute inset-0 max-w-4xl mx-auto px-5 flex flex-col items-center justify-center sm:justify-end text-center py-6 sm:pt-0 sm:pb-12">
           <h1 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight drop-shadow">
             Selamat Datang di Website QueMedik
           </h1>
@@ -240,12 +240,13 @@
             </div>
 
             <!-- Indikator Dots Slider -->
-            <div class="px-5 py-3">
+            <div class="px-6 sm:px-7 py-3.5 border-t border-clinic-cream/70 flex items-center justify-between">
               <div class="flex items-center gap-2" id="sliderDots">
-                <button type="button" aria-label="Slide 1" data-slide="0"></button>
-                <button type="button" aria-label="Slide 2" data-slide="1"></button>
-                <button type="button" aria-label="Slide 3" data-slide="2"></button>
+                <button type="button" aria-label="Informasi 1" data-slide="0" class="h-2.5 w-6 rounded-full bg-clinic-teal transition-all"></button>
+                <button type="button" aria-label="Informasi 2" data-slide="1" class="h-2.5 w-2.5 rounded-full bg-clinic-peach hover:bg-clinic-teal/60 transition-all"></button>
+                <button type="button" aria-label="Informasi 3" data-slide="2" class="h-2.5 w-2.5 rounded-full bg-clinic-peach hover:bg-clinic-teal/60 transition-all"></button>
               </div>
+              <span id="infoSlideCounter" class="text-xs text-clinic-muted font-medium">Informasi 1 dari 3</span>
             </div>
           </div>
 
@@ -273,7 +274,7 @@
                 </button>
 
                 <!-- Tombol Pasien Baru -->
-                <button type="button" onclick="selectPatientTypeAndScroll('Baru')" class="w-full group text-left p-4 rounded-2xl bg-white hover:bg-clinic-bg text-clinic-ink border-2 border-clinic-teal/30 hover:border-clinic-teal shadow-sm hover:shadow-md transition flex items-center justify-between">
+                <button type="button" onclick="selectPatientTypeAndScroll('Baru')" class="w-full group text-left p-4 rounded-2xl bg-clinic-peach/50 hover:bg-clinic-peach/80 text-clinic-ink border-2 border-clinic-peach/30 hover:border-clinic-peach shadow-sm hover:shadow-md transition flex items-center justify-between">
                   <div class="flex items-center gap-3.5">
                     <div class="w-11 h-11 rounded-xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg">
                       <i class="fa-solid fa-user-plus"></i>
@@ -318,19 +319,21 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Poli Umum -->
           <div class="poli-card">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg mb-3">
+            <div class="flex items-start gap-3.5 sm:block">
+              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg shrink-0 sm:mb-3">
                 <i class="fa-solid fa-stethoscope"></i>
               </div>
-              <h3 class="font-heading font-bold text-base text-clinic-ink">
-                Poli Umum
-              </h3>
-              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
-                Pemeriksaan kesehatan umum, demam, flu, cek tekanan darah, gula darah, dan surat keterangan sehat.
-              </p>
+              <div class="flex-1">
+                <h3 class="font-heading font-bold text-base text-clinic-ink">
+                  Poli Umum
+                </h3>
+                <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                  Pemeriksaan kesehatan umum, demam, flu, cek tekanan darah, gula darah, dan surat keterangan sehat.
+                </p>
+              </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-clinic-teal">07.30 – 21.00 WIB</span>
+            <div class="mt-3.5 sm:mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-clinic-tealDark">07.30 – 21.00 WIB</span>
               <button type="button" onclick="selectPoliAndScroll('Poli Umum')" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
                 Pilih Poli <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -339,19 +342,21 @@
 
           <!-- Poli Gigi -->
           <div class="poli-card">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg mb-3">
+            <div class="flex items-start gap-3.5 sm:block">
+              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg shrink-0 sm:mb-3">
                 <i class="fa-solid fa-tooth"></i>
               </div>
-              <h3 class="font-heading font-bold text-base text-clinic-ink">
-                Poli Gigi & Mulut
-              </h3>
-              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
-                Pembersihan karang gigi (scaling), penambalan, pencabutan gigi, dan konsultasi kesehatan mulut.
-              </p>
+              <div class="flex-1">
+                <h3 class="font-heading font-bold text-base text-clinic-ink">
+                  Poli Gigi & Mulut
+                </h3>
+                <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                  Pembersihan karang gigi (scaling), penambalan, pencabutan gigi, dan konsultasi kesehatan mulut.
+                </p>
+              </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-clinic-teal">08.00 – 16.00 WIB</span>
+            <div class="mt-3.5 sm:mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-clinic-tealDark">08.00 – 16.00 WIB</span>
               <button type="button" onclick="selectPoliAndScroll('Poli Gigi')" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
                 Pilih Poli <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -360,19 +365,21 @@
 
           <!-- Poli Anak -->
           <div class="poli-card">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg mb-3">
+            <div class="flex items-start gap-3.5 sm:block">
+              <div class="w-11 h-11 rounded-2xl bg-clinic-mint/40 text-clinic-teal flex items-center justify-center text-lg shrink-0 sm:mb-3">
                 <i class="fa-solid fa-baby"></i>
               </div>
-              <h3 class="font-heading font-bold text-base text-clinic-ink">
-                Poli Anak & Kandungan
-              </h3>
-              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
-                Tumbuh kembang anak, imunisasi dasar, pemeriksaan kehamilan (ANC), dan USG kandungan.
-              </p>
+              <div class="flex-1">
+                <h3 class="font-heading font-bold text-base text-clinic-ink">
+                  Poli Anak & Kandungan
+                </h3>
+                <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                  Tumbuh kembang anak, imunisasi dasar, pemeriksaan kehamilan (ANC), dan USG kandungan.
+                </p>
+              </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-clinic-teal">07.00 - 13.00 WIB</span>
+            <div class="mt-3.5 sm:mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-clinic-tealDark">Sesuai Jadwal Praktik</span>
               <button type="button" onclick="selectPoliAndScroll('Poli Anak')" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
                 Pilih Poli <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
@@ -381,25 +388,139 @@
 
           <!-- IGD layanan 24 Jam -->
           <div class="poli-card">
-            <div>
-              <div class="w-11 h-11 rounded-2xl bg-clinic-teal text-white flex items-center justify-center text-lg mb-3">
+            <div class="flex items-start gap-3.5 sm:block">
+              <div class="w-11 h-11 rounded-2xl bg-clinic-teal text-white flex items-center justify-center text-lg shrink-0 sm:mb-3">
                 <i class="fa-solid fa-truck-medical"></i>
               </div>
-              <h3 class="font-heading font-bold text-base text-clinic-ink">
-                IGD & Persalinan
-              </h3>
-              <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
-                Penanganan darurat medis, perawatan luka, observasi cepat, dan persalinan siaga 24 jam tanpa antre.
-              </p>
+              <div class="flex-1">
+                <h3 class="font-heading font-bold text-base text-clinic-ink">
+                  IGD & Persalinan
+                </h3>
+                <p class="text-xs text-clinic-muted mt-1 leading-relaxed">
+                  Penanganan darurat medis, perawatan luka, observasi cepat, dan persalinan siaga 24 jam tanpa antre.
+                </p>
+              </div>
             </div>
-            <div class="mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
-              <span class="text-[11px] font-bold text-clinic-teal">Siaga 24 Jam</span>
+            <div class="mt-3.5 sm:mt-4 pt-3 border-t border-clinic-cream flex items-center justify-between">
+              <span class="text-[11px] font-bold text-clinic-tealDark">Siaga 24 Jam</span>
               <a href="tel:0262119240" class="text-xs font-heading font-bold text-clinic-ink hover:text-clinic-teal flex items-center gap-1">
                 Hubungi IGD <i class="fa-solid fa-phone text-[10px]"></i>
               </a>
             </div>
           </div>
 
+        </div>
+      </section>
+
+            <!-- Section Profil Dokter -->
+      <section id="dokter" class="scroll-mt-28">
+        <div class="mb-6">
+          <span class="px-3 py-1 rounded-full bg-clinic-mint/40 text-clinic-ink text-xs font-semibold">
+            <i class="fa-solid fa-user-doctor mr-1 text-clinic-teal"></i> Tim Medis Profesional
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-clinic-ink mt-2">
+            Profil & Jadwal Dokter
+          </h2>
+          <p class="text-sm text-clinic-muted">
+            Temukan dokter spesialis sesuai kebutuhan Anda atau kirimkan kritik & saran secara anonim.
+          </p>
+        </div>
+
+        <div id="slideDokter" class="relative overflow-hidden">
+          <div class="dokter-carousel-inner" id="dokterCarouselTrack">
+
+            <!-- dokter 1 -->
+            <article class="card card-dokter">
+              <img src="Media/soobinn.jpg" alt="dr. Soobin Pratama" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>dr. Soobin Pratama</strong><br>
+                  <span>Poli Anak</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Senin 07.00 - 13.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Anak', 'dr. Soobin Pratama')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-1', 'dr. Soobin Pratama')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 2 -->
+            <article class="card card-dokter">
+              <img src="Media/yeonjun.jpg" alt="drg. Yeonjun Bumihara" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>drg. Yeonjun Bumihara</strong><br>
+                  <span>Poli Gigi</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Kamis 08.00 - 15.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Gigi', 'drg. Yeonjun Bumihara')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-2', 'drg. Yeonjun Bumihara')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 3 -->
+            <article class="card card-dokter">
+              <img src="Media/boemgyu.jpg" alt="dr. Beomgyu Wijaya" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>dr. Beomgyu Wijaya</strong><br>
+                  <span>Poli Umum</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Selasa 09.00 - 15.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Umum', 'dr. Beomgyu Wijaya')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-3', 'dr. Beomgyu Wijaya')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 4 -->
+            <article class="card card-dokter">
+              <img src="Media/taehyun.jpg" alt="dr. Taehyun Saputra" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>dr. Taehyun Saputra</strong><br>
+                  <span>Poli Umum</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Rabu 08.00 - 14.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Umum', 'dr. Taehyun Saputra')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-4', 'dr. Taehyun Saputra')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- dokter 5 -->
+            <article class="card card-dokter">
+              <img src="Media/hueningkai.jpg" alt="drg. Huening Kai" />
+              <div class="card-dokter-body">
+                <p>
+                  <strong>drg. Huening Kai</strong><br>
+                  <span>Poli Gigi</span><br>
+                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Jumat 08.00 - 14.00</small>
+                </p>
+                <div class="card-dokter-actions">
+                  <button type="button" onclick="quickBookDoctor('Poli Gigi', 'drg. Huening Kai')" class="btn-daftar-dokter">Daftar Periksa</button>
+                  <button type="button" onclick="openAnonymousFeedback('doc-5', 'drg. Huening Kai')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button id="prevDokterBtn" type="button" aria-label="Slide Dokter Sebelumnya" class="dokter-nav-btn left-3">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="nextDokterBtn" type="button" aria-label="Slide Dokter Berikutnya" class="dokter-nav-btn right-3">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between px-1">
+          <div id="dokterSlideDots" class="flex items-center gap-2"></div>
+          <span id="dokterSlideCounter" class="text-xs text-clinic-muted font-medium">Slide 1 dari 2</span>
         </div>
       </section>
 
@@ -595,119 +716,6 @@
         </div>
       </section>
 
-      <!-- Section Profil Dokter -->
-      <section id="dokter" class="scroll-mt-28">
-        <div class="mb-6">
-          <span class="px-3 py-1 rounded-full bg-clinic-mint/40 text-clinic-ink text-xs font-semibold">
-            <i class="fa-solid fa-user-doctor mr-1 text-clinic-teal"></i> Tim Medis Profesional
-          </span>
-          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-clinic-ink mt-2">
-            Profil & Jadwal Dokter
-          </h2>
-          <p class="text-sm text-clinic-muted">
-            Temukan dokter spesialis sesuai kebutuhan Anda atau kirimkan kritik & saran secara anonim.
-          </p>
-        </div>
-
-        <div id="slideDokter" class="relative overflow-hidden">
-          <div class="dokter-carousel-inner" id="dokterCarouselTrack">
-
-            <!-- dokter 1 -->
-            <article class="card card-dokter">
-              <img src="Media/soobinn.jpg" alt="dr. Soobin Pratama" />
-              <div class="card-dokter-body">
-                <p>
-                  <strong>dr. Soobin Pratama</strong><br>
-                  <span>Poli Anak</span><br>
-                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Senin 07.00 - 13.00</small>
-                </p>
-                <div class="card-dokter-actions">
-                  <button type="button" onclick="quickBookDoctor('Poli Anak', 'dr. Soobin Pratama')" class="btn-daftar-dokter">Daftar Periksa</button>
-                  <button type="button" onclick="openAnonymousFeedback('doc-1', 'dr. Soobin Pratama')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- dokter 2 -->
-            <article class="card card-dokter">
-              <img src="Media/yeonjun.jpg" alt="drg. Yeonjun Bumihara" />
-              <div class="card-dokter-body">
-                <p>
-                  <strong>drg. Yeonjun Bumihara</strong><br>
-                  <span>Poli Gigi</span><br>
-                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Kamis 08.00 - 15.00</small>
-                </p>
-                <div class="card-dokter-actions">
-                  <button type="button" onclick="quickBookDoctor('Poli Gigi', 'drg. Yeonjun Bumihara')" class="btn-daftar-dokter">Daftar Periksa</button>
-                  <button type="button" onclick="openAnonymousFeedback('doc-2', 'drg. Yeonjun Bumihara')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- dokter 3 -->
-            <article class="card card-dokter">
-              <img src="Media/boemgyu.jpg" alt="dr. Beomgyu Wijaya" />
-              <div class="card-dokter-body">
-                <p>
-                  <strong>dr. Beomgyu Wijaya</strong><br>
-                  <span>Poli Umum</span><br>
-                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Selasa 09.00 - 15.00</small>
-                </p>
-                <div class="card-dokter-actions">
-                  <button type="button" onclick="quickBookDoctor('Poli Umum', 'dr. Beomgyu Wijaya')" class="btn-daftar-dokter">Daftar Periksa</button>
-                  <button type="button" onclick="openAnonymousFeedback('doc-3', 'dr. Beomgyu Wijaya')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- dokter 4 -->
-            <article class="card card-dokter">
-              <img src="Media/taehyun.jpg" alt="dr. Taehyun Saputra" />
-              <div class="card-dokter-body">
-                <p>
-                  <strong>dr. Taehyun Saputra</strong><br>
-                  <span>Poli Umum</span><br>
-                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Rabu 08.00 - 14.00</small>
-                </p>
-                <div class="card-dokter-actions">
-                  <button type="button" onclick="quickBookDoctor('Poli Umum', 'dr. Taehyun Saputra')" class="btn-daftar-dokter">Daftar Periksa</button>
-                  <button type="button" onclick="openAnonymousFeedback('doc-4', 'dr. Taehyun Saputra')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
-                </div>
-              </div>
-            </article>
-
-            <!-- dokter 5 -->
-            <article class="card card-dokter">
-              <img src="Media/hueningkai.jpg" alt="drg. Huening Kai" />
-              <div class="card-dokter-body">
-                <p>
-                  <strong>drg. Huening Kai</strong><br>
-                  <span>Poli Gigi</span><br>
-                  <small><i class="fa-regular fa-clock text-clinic-teal mr-1"></i> Jumat 08.00 - 14.00</small>
-                </p>
-                <div class="card-dokter-actions">
-                  <button type="button" onclick="quickBookDoctor('Poli Gigi', 'drg. Huening Kai')" class="btn-daftar-dokter">Daftar Periksa</button>
-                  <button type="button" onclick="openAnonymousFeedback('doc-5', 'drg. Huening Kai')" class="btn-saran-dokter"><i class="fa-regular fa-comment-dots"></i> Kritik & Saran</button>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <button id="prevDokterBtn" type="button" aria-label="Slide Dokter Sebelumnya" class="dokter-nav-btn left-3">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-          <button id="nextDokterBtn" type="button" aria-label="Slide Dokter Berikutnya" class="dokter-nav-btn right-3">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-        </div>
-
-        <div class="mt-4 flex items-center justify-between px-1">
-          <div id="dokterSlideDots" class="flex items-center gap-2"></div>
-          <span id="dokterSlideCounter" class="text-xs text-clinic-muted font-medium">Slide 1 dari 2</span>
-        </div>
-      </section>
-    </div>
-
   </main>
 
   <footer id="kontak" class="mt-12 bg-clinic-ink text-clinic-bg border-t-4 border-clinic-teal scroll-mt-20">
@@ -734,7 +742,7 @@
       </div>
 
       <div class="mt-5 pt-4 border-t border-white/10 text-xs text-white/60">
-        <p>&copy; 2026 Dindanf. Dirancang untuk Tugas Besar Pemrograman Internet.</p>
+        <p>&copy; 2026 Dindanf. Dirancang untuk Tugas Besar Pemrograman Internet</p>
       </div>
     </div>
   </footer>

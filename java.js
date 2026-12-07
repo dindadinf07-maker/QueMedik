@@ -161,6 +161,7 @@ function initInfoSlider() {
   const prevBtn = document.getElementById('prevSlideBtn');
   const nextBtn = document.getElementById('nextSlideBtn');
   const viewport = document.getElementById('infoSliderViewport');
+  const counterEl = document.getElementById('infoSlideCounter');
   if (!track || dots.length === 0) return;
 
   let currentSlide = 0;
@@ -175,6 +176,9 @@ function initInfoSlider() {
       dot.classList.toggle('w-2.5', i !== currentSlide);
       dot.classList.toggle('bg-clinic-peach', i !== currentSlide);
     });
+    if (counterEl) {
+      counterEl.textContent = `Informasi ${currentSlide + 1} dari ${totalSlides}`;
+    }
   }
 
   prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
@@ -188,7 +192,8 @@ function initInfoSlider() {
     if (Math.abs(diff) > 40) goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
   }, { passive: true });
 
-  setInterval(() => goToSlide(currentSlide + 1), 15000);
+  goToSlide(0);
+  setInterval(() => goToSlide(currentSlide + 1), 30000);
 }
 
 /*form pendaftaran*/
