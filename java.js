@@ -1,4 +1,4 @@
-/*Data master*/
+/* Data master dokter untuk dropdown formulir pendaftaran */
 const DOCTORS_DATA = [
   { name: 'dr. Soobin Pratama', category: 'Poli Anak', schedule: 'Senin 07.00 - 13.00', status: 'Bertugas' },
   { name: 'drg. Yeonjun Bumihara', category: 'Poli Gigi', schedule: 'Kamis 08.00 - 15.00', status: 'Bertugas' },
@@ -7,14 +7,7 @@ const DOCTORS_DATA = [
   { name: 'drg. Huening Kai', category: 'Poli Gigi', schedule: 'Jumat 08.00 - 14.00', status: 'Bertugas' }
 ];
 
-const CLINIC_INFO_ITEMS = [
-  { title: 'Jam Operasional Poli Umum', desc: 'Buka setiap hari pukul 07.30 - 21.00 WIB', target: '#informasi' },
-  { title: 'IGD & Persalinan 24 Jam', desc: 'Layanan gawat darurat siap 24 jam nonstop', target: '#kontak' },
-  { title: 'Cek Gula Darah & Tensi Gratis', desc: 'Setiap Sabtu pagi pukul 07.00 WIB di halaman klinik', target: '#informasi' },
-  { title: 'Info Cuti dr. Ahmad Fauzi, Sp.PD', desc: 'Cuti Kamis-Jumat, dialihkan ke dr. Nadya Putri, Sp.PD', target: '#dokter' }
-];
-
-/*aplikasi dan penyimpanan browser*/
+/* Kunci penyimpanan browser (localStorage & sessionStorage) */
 const STORAGE_KEYS = {
   REGISTRATIONS: 'ksb_registrations_v1',
   REMINDERS: 'ksb_reminders_v1',
@@ -27,7 +20,7 @@ let customReminders = JSON.parse(localStorage.getItem(STORAGE_KEYS.REMINDERS)) |
 let feedbacks = JSON.parse(localStorage.getItem(STORAGE_KEYS.FEEDBACKS)) || [];
 let displayedDate = new Date();
 
-/*notifikasi dan jam real time*/
+/* Notifikasi Toast */
 function showToast(title, message, type = 'success') {
   const container = document.getElementById('toastContainer');
   if (!container) return;
@@ -55,106 +48,20 @@ function showToast(title, message, type = 'success') {
   }, 4200);
 }
 
-function updateLiveClock() {
-  const now = new Date();
-  const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
-  const el = document.getElementById('liveClockText');
-  if (el) el.textContent = now.toLocaleDateString('id-ID', options) + ' WIB';
-}
-
-/*navigasi mobile dan quick search*/
-function initNavigationAndSearch() {
+/* Navigasi Mobile (Hamburger Menu) */
+function initMobileNavigation() {
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileMenuDrawer');
-  if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
-  }
+  if (!mobileBtn || !mobileDrawer) return;
+
+  mobileBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
 
   document.querySelectorAll('.mobile-nav-link').forEach(link => {
     link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
   });
-
-  const searchInput = document.getElementById('quickSearchInput');
-  const searchResults = document.getElementById('quickSearchResults');
-  const clearBtn = document.getElementById('clearSearchBtn');
-  if (!searchInput || !searchResults || !clearBtn) return;
-
-  searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.trim().toLowerCase();
-    clearBtn.classList.toggle('hidden', query.length === 0);
-
-    if (!query) {
-      searchResults.classList.add('hidden');
-      return;
-    }
-
-    const matchedDoctors = DOCTORS_DATA.filter(d =>
-      d.name.toLowerCase().includes(query) ||
-      d.category.toLowerCase().includes(query) ||
-      d.status.toLowerCase().includes(query)
-    );
-
-    const matchedInfos = CLINIC_INFO_ITEMS.filter(info =>
-      info.title.toLowerCase().includes(query) ||
-      info.desc.toLowerCase().includes(query)
-    );
-
-    let html = '';
-    if (matchedDoctors.length === 0 && matchedInfos.length === 0) {
-      html = `<div class="p-4 text-center text-xs text-clinic-muted">Tidak ditemukan hasil untuk "<strong>${e.target.value}</strong>"</div>`;
-    } else {
-      if (matchedDoctors.length > 0) {
-        html += `<div class="px-3 py-1.5 text-[11px] font-bold uppercase text-clinic-teal">Dokter & Poli</div>`;
-        matchedDoctors.forEach(doc => {
-          html += `
-            <a href="#dokter" onclick="closeSearchDropdown()" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-clinic-bg transition">
-              <div>
-                <p class="font-heading font-semibold text-xs text-clinic-ink">${doc.name}</p>
-                <p class="text-[11px] text-clinic-muted">${doc.category} • ${doc.schedule}</p>
-              </div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-clinic-mint/50 text-clinic-ink font-semibold">
-                ${doc.status}
-              </span>
-            </a>
-          `;
-        });
-      }
-      if (matchedInfos.length > 0) {
-        html += `<div class="px-3 py-1.5 mt-1 text-[11px] font-bold uppercase text-clinic-teal border-t border-clinic-cream">Informasi Klinik</div>`;
-        matchedInfos.forEach(info => {
-          html += `
-            <a href="${info.target}" onclick="closeSearchDropdown()" class="block p-2.5 rounded-xl hover:bg-clinic-bg transition">
-              <p class="font-heading font-semibold text-xs text-clinic-ink">${info.title}</p>
-              <p class="text-[11px] text-clinic-muted">${info.desc}</p>
-            </a>
-          `;
-        });
-      }
-    }
-
-    searchResults.innerHTML = html;
-    searchResults.classList.remove('hidden');
-  });
-
-  clearBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    clearBtn.classList.add('hidden');
-    searchResults.classList.add('hidden');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
-      searchResults.classList.add('hidden');
-    }
-  });
 }
 
-function closeSearchDropdown() {
-  const el = document.getElementById('quickSearchResults');
-  if (el) el.classList.add('hidden');
-}
-
-/*slider dan sudut informasi klinik*/
+/* Slider Sudut Informasi Klinik */
 function initInfoSlider() {
   const track = document.getElementById('infoSliderTrack');
   const dots = document.querySelectorAll('#sliderDots button');
@@ -196,7 +103,7 @@ function initInfoSlider() {
   setInterval(() => goToSlide(currentSlide + 1), 30000);
 }
 
-/*form pendaftaran*/
+/* Formulir Pendaftaran Online */
 function selectPoliAndScroll(poliName) {
   const poliSelect = document.getElementById('poliSelect');
   if (poliSelect) {
@@ -233,7 +140,7 @@ function populateDoctorsByPoli(poliName) {
   doctorSelect.innerHTML = filtered.map(doc => `<option value="${doc.name}">${doc.name} (${doc.status})</option>`).join('');
 }
 
-//logika antrean per poli
+/* Generator Nomor Antrean per Poli & Tanggal */
 function generateQueueCode(poli, date) {
   const prefixMap = {
     'Poli Umum': 'A',
@@ -244,12 +151,10 @@ function generateQueueCode(poli, date) {
   };
   const prefix = prefixMap[poli] || 'A';
 
-  // Filter pendaftaran yang POLI dan TANGGAL KUNJUNGAN-nya sama
   const samePoliAndDate = registrations.filter(
     (item) => item.poli === poli && item.date === date
   );
 
-  // Cari nomor urut tertinggi di tanggal & poli tersebut agar tidak bentrok
   let maxNumber = 0;
   samePoliAndDate.forEach((item) => {
     if (item.queueCode) {
@@ -264,7 +169,6 @@ function generateQueueCode(poli, date) {
   return `${prefix}-${String(maxNumber + 1).padStart(3, '0')}`;
 }
 
-//alur penyimpanan form
 function initRegistrationForm() {
   const poliSelect = document.getElementById('poliSelect');
   const visitDateInput = document.getElementById('visitDate');
@@ -294,7 +198,6 @@ function initRegistrationForm() {
     const date = visitDateInput.value;
     const note = document.getElementById('visitNote').value.trim();
 
-    // Nomor antrean dihitung per Poli dan per Tanggal
     const queueCode = generateQueueCode(poli, date);
     const bookingCode = 'KSB-' + Math.floor(100000 + Math.random() * 900000);
 
@@ -317,12 +220,11 @@ function initRegistrationForm() {
     localStorage.setItem(STORAGE_KEYS.REGISTRATIONS, JSON.stringify(registrations));
     sessionStorage.setItem(STORAGE_KEYS.LATEST_TICKET, JSON.stringify(newTicket));
 
-    // Pindah langsung ke halaman bukti tiket pendaftaran
     window.location.href = 'tiket.html';
   });
 }
 
-/*kalender pengingat*/
+/* Kalender & Pengingat Kunjungan */
 function formatIndoDate(isoStr) {
   if (!isoStr) return '-';
   const [y, m, d] = isoStr.split('-');
@@ -457,7 +359,7 @@ function initCalendarAndReminderModal() {
   });
 }
 
-/*slider profil dokter dan kritik saran*/
+/* Slider Profil Dokter & Kritik Saran Anonim */
 function initDokterCarousel() {
   const track = document.getElementById('dokterCarouselTrack');
   const cards = document.querySelectorAll('#dokterCarouselTrack .card-dokter');
@@ -501,7 +403,6 @@ function initDokterCarousel() {
     const totalPages = getTotalPages();
     currentPage = ((index % totalPages) + totalPages) % totalPages;
 
-    // Hitung lebar wadah + gap 24px (1.5rem) secara eksak dalam piksel
     const gapPx = 24;
     const containerWidth = sliderBox.getBoundingClientRect().width;
     const offsetPx = currentPage * (containerWidth + gapPx);
@@ -512,7 +413,6 @@ function initDokterCarousel() {
     renderDots(totalPages);
   }
 
-  // onclick agar tidak tertimpa/ganda
   prevBtn.onclick = function (e) {
     e.preventDefault();
     e.stopPropagation();
@@ -588,132 +488,29 @@ function initFeedbackModal() {
   });
 }
 
-/*riwayat pendaftaran pasien*/
-function openSavedTicket(ticketId) {
-  const found = registrations.find(r => r.id === ticketId);
-  if (!found) return;
-  sessionStorage.setItem(STORAGE_KEYS.LATEST_TICKET, JSON.stringify(found));
-  window.location.href = 'tiket.html';
-}
-
-function cancelSavedTicket(ticketId) {
-  const target = registrations.find(r => r.id === ticketId);
-  if (!target) return;
-
-  const isConfirmed = confirm(`Batalkan pendaftaran ${target.bookingCode} (${target.name} - ${target.queueCode})?`);
-  if (!isConfirmed) return;
-
-  registrations = registrations.filter(r => r.id !== ticketId);
-  localStorage.setItem(STORAGE_KEYS.REGISTRATIONS, JSON.stringify(registrations));
-
-  const rawSession = sessionStorage.getItem(STORAGE_KEYS.LATEST_TICKET);
-  if (rawSession) {
-    const activeTicket = JSON.parse(rawSession);
-    if (activeTicket.id === ticketId) {
-      if (registrations.length > 0) {
-        sessionStorage.setItem(STORAGE_KEYS.LATEST_TICKET, JSON.stringify(registrations[0]));
-      } else {
-        sessionStorage.removeItem(STORAGE_KEYS.LATEST_TICKET);
-      }
-    }
-  }
-
-  renderRegistrationHistory();
-  renderCalendar();
-  renderRemindersList();
-  showToast('Pendaftaran Dibatalkan', `Tiket ${target.bookingCode} (${target.queueCode}) telah dihapus.`, 'warning');
-}
-
-function renderRegistrationHistory() {
+/* Update Lencana Jumlah Riwayat di Navbar */
+function updateNavHistoryBadge() {
   const navBadge = document.getElementById('navHistoryBadge');
+  if (!navBadge) return;
 
-  // update angka badge di Navbar terlebih dahulu (meskipun section riwayat sudah dihapus)
-  if (navBadge) {
-    if (registrations.length > 0) {
-      navBadge.textContent = registrations.length;
-      navBadge.classList.remove('hidden');
-    } else {
-      navBadge.classList.add('hidden');
-    }
+  if (registrations.length > 0) {
+    navBadge.textContent = registrations.length;
+    navBadge.classList.remove('hidden');
+  } else {
+    navBadge.classList.add('hidden');
   }
-
-  //jika container riwayat tidak ada di halaman ini (index.html), hentikan dengan aman
-  const container = document.getElementById('registrationHistoryContainer');
-  if (!container) return;
-
-  if (registrations.length === 0) {
-    container.innerHTML = `
-      <div class="text-center py-8 bg-clinic-bg rounded-2xl border border-dashed border-clinic-peach">
-        <i class="fa-regular fa-folder-open text-3xl text-clinic-teal mb-2"></i>
-        <p class="font-heading font-semibold text-sm text-clinic-ink">Belum Ada Riwayat Pendaftaran</p>
-        <p class="text-xs text-clinic-muted mt-1">Pendaftaran online yang Anda buat akan muncul di sini beserta tiket bukti pendaftaran.</p>
-      </div>
-    `;
-    return;
-  }
-
-  container.innerHTML = `
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      ${registrations.map(item => `
-        <div class="p-4 rounded-2xl bg-clinic-bg border border-clinic-peach/60 flex flex-col justify-between gap-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-mono font-bold text-clinic-teal">${item.bookingCode}</span>
-              <h4 class="font-heading font-bold text-base text-clinic-ink">${item.name}</h4>
-              <p class="text-xs text-clinic-muted">Pasien ${item.status} • ${item.payment}</p>
-            </div>
-            <div class="text-right flex flex-col items-end">
-              <span class="font-heading font-extrabold text-xl text-clinic-teal block">${item.queueCode}</span>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <button type="button" onclick="openSavedTicket('${item.id}')" class="px-2.5 py-1 rounded-lg bg-clinic-teal hover:bg-clinic-tealDark text-white text-[11px] font-semibold transition">
-                  <i class="fa-solid fa-receipt mr-1"></i> Lihat Tiket
-                </button>
-                <button type="button" onclick="cancelSavedTicket('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-[11px] font-semibold transition">
-                  <i class="fa-solid fa-xmark mr-0.5"></i> Batalkan
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="pt-2.5 border-t border-clinic-cream flex flex-wrap items-center justify-between gap-2 text-xs text-clinic-ink">
-            <span><i class="fa-solid fa-stethoscope text-clinic-teal mr-1"></i> ${item.poli} (${item.doctor})</span>
-            <span><i class="fa-regular fa-calendar text-clinic-teal mr-1"></i> ${formatIndoDate(item.date)}</span>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-  `;
 }
 
-function initHistoryClearButton() {
-  const clearBtn = document.getElementById('clearHistoryBtn');
-  if (!clearBtn) return;
-
-  clearBtn.addEventListener('click', () => {
-    if (registrations.length === 0) return;
-    registrations = [];
-    localStorage.removeItem(STORAGE_KEYS.REGISTRATIONS);
-    sessionStorage.removeItem(STORAGE_KEYS.LATEST_TICKET);
-    renderRegistrationHistory();
-    renderCalendar();
-    renderRemindersList();
-    showToast('Riwayat Dibersihkan', 'Seluruh data riwayat pendaftaran lokal telah dihapus.');
-  });
-}
-
-/*inisialisasi seluruh modul saat halaman dimuat*/
+/* Inisialisasi seluruh modul saat halaman dimuat */
 window.addEventListener('DOMContentLoaded', () => {
-  updateLiveClock();
-  setInterval(updateLiveClock, 30000);
-
-  initNavigationAndSearch();
+  initMobileNavigation();
   initInfoSlider();
   initRegistrationForm();
   initCalendarAndReminderModal();
   initDokterCarousel();
   initFeedbackModal();
-  initHistoryClearButton();
 
   renderCalendar();
   renderRemindersList();
-  renderRegistrationHistory();
+  updateNavHistoryBadge();
 });
