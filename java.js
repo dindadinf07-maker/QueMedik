@@ -233,6 +233,7 @@ function populateDoctorsByPoli(poliName) {
   doctorSelect.innerHTML = filtered.map(doc => `<option value="${doc.name}">${doc.name} (${doc.status})</option>`).join('');
 }
 
+//logika antrean per poli
 function generateQueueCode(poli, date) {
   const prefixMap = {
     'Poli Umum': 'A',
@@ -263,6 +264,7 @@ function generateQueueCode(poli, date) {
   return `${prefix}-${String(maxNumber + 1).padStart(3, '0')}`;
 }
 
+//alur penyimpanan form
 function initRegistrationForm() {
   const poliSelect = document.getElementById('poliSelect');
   const visitDateInput = document.getElementById('visitDate');

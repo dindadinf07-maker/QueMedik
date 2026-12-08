@@ -106,21 +106,20 @@
     </div>
   </header>
 
-  <!-- KONTEN UTAMA RESPONSIF -->
   <main class="flex-1 w-full flex items-center justify-center px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
     <div class="max-w-6xl w-full mx-auto space-y-4">
 
-      <!-- BARIS NAVIGASI & KONTROL TIKET (ADAPTIF MOBILE & DESKTOP) -->
+      <!-- navigasi kontrol tiket -->
       <div class="no-print grid grid-cols-12 gap-y-3 lg:gap-x-6 items-center">
         
-        <!-- 1. Kembali ke Beranda (Di HP: Kiri atas | Di Desktop: Baris atas penuh) -->
+        <!-- Kembali ke Beranda -->
         <div class="col-span-5 sm:col-span-6 lg:col-span-12">
           <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-clinic-teal hover:text-clinic-tealDark transition">
             <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
           </a>
         </div>
 
-        <!-- 2. Tombol Batalkan & Cetak (Di HP: Sebelah kanan Kembali ke Beranda | Di Desktop: Kanan sejajar bar geser tiket) -->
+        <!-- Batalkan dan Cetak -->
         <div id="topActionButtons" class="hidden col-span-7 sm:col-span-6 lg:col-span-5 lg:order-3 flex items-center justify-end gap-1.5 sm:gap-2">
           <button type="button" onclick="cancelActiveTicket()" class="px-3 sm:px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-heading font-semibold transition text-center whitespace-nowrap">
             <i class="fa-solid fa-xmark mr-1"></i> Batalkan<span class="hidden sm:inline"> Antrean</span>
@@ -130,7 +129,7 @@
           </button>
         </div>
 
-        <!-- 3. Bar Geser Tiket (Di HP: Baris ke-2 di bawah Kembali & Batalkan | Di Desktop: Kiri tepat di atas kotak tiket) -->
+        <!-- Bar Geser Tiket -->
         <div id="ticketSwitcherWrapper" class="hidden col-span-12 lg:col-span-7 lg:order-2">
           <div id="ticketSwitcherBar" class="hidden bg-white border border-clinic-peach rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 shadow-sm">
             <button id="prevTicketBtn" type="button" class="px-3 py-1.5 rounded-xl bg-clinic-bg hover:bg-clinic-cream text-clinic-ink text-xs font-heading font-semibold transition flex items-center gap-1.5 border border-clinic-peach/60">
@@ -284,7 +283,7 @@
             </ul>
           </div>
 
-          <!-- Kotak Daftar Baru & Riwayat -->
+          <!-- Kotak Daftar Baru dan Riwayat -->
           <div class="bg-clinic-cream/60 rounded-3xl border border-clinic-peach p-5 sm:p-6 space-y-3">
             <p class="text-xs font-semibold text-clinic-ink">Butuh membuat reservasi untuk anggota keluarga lain?</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
