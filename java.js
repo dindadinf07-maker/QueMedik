@@ -146,8 +146,6 @@ function generateQueueCode(poli, date) {
     'Poli Umum': 'A',
     'Poli Gigi': 'B',
     'Poli Anak': 'C',
-    'Poli Kandungan': 'D',
-    'Poli Penyakit Dalam': 'E'
   };
   const prefix = prefixMap[poli] || 'A';
 
